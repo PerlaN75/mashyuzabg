@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBG - Mashyuza Business Group</title>
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
+.logo{width:260px;height:260px;object-fit:cover;border-radius:28px;margin:28px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:34px;letter-spacing:2px;color:#f5c542}
+.sub{opacity:.9;margin:6px 0 28px}
+.btn{width:100%;padding:18px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:20px;font-weight:bold;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.hidden{display:none}
+.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.card h2{font-size:22px;margin-bottom:6px}
+.card p{color:#555}
+.top{margin:18px 0 8px}
+.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- PAGE 1: HOME -->
+  <section id="homePage">
+    <img src="logo.png" alt="MBG Logo" class="logo">
+    <h1>MBG</h1>
+    <p class="sub">Mashyuza Business Group</p>
+    <button class="btn" onclick="enterApp()">Enter (Injira)</button>
+  </section>
+
+  <!-- PAGE 2: CHOOSE -->
+  <section id="choosePage" class="hidden">
+    <button class="back" onclick="goHome()">← Back (Subira inyuma)</button>
+    <img src="logo.png" alt="MBG Logo" class="logo" style="width:130px;height:130px;margin-top:8px">
+    <h1 class="top">MBG</h1>
+    <p class="sub">Hitamo aho winjira / Choose where to enter</p>
+
+    <div class="card" onclick="openSection('ikimina.html')">
+      <h2>🧺 Ikimina Super Strong</h2>
+      <p>Kuzigama + Ingoboka</p>
+    </div>
+
+    <div class="card" onclick="openSection('shop.html')">
+      <h2>🛒 Shop (Iduka)</h2>
+      <p>Guhaha</p>
+    </div>
+
+    <div class="card" onclick="openSection('member.html')">
+      <h2>👤 Umunyamuryango</h2>
+      <p>Member / Umwirondoro wanjye</p>
+    </div>
+  </section>
+
+</div>
+
+<script type="module">
+// Firebase - replace with MBG Firebase config
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+window.MBG = { auth, db };
+</script>
+
+<script>
+function enterApp(){
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('choosePage').classList.remove('hidden');
+}
+function goHome(){
+  document.getElementById('choosePage').classList.add('hidden');
+  document.getElementById('homePage').classList.remove('hidden');
+}
+function openSection(page){
+  window.location.href = page;
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
