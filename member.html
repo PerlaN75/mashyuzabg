@@ -56,10 +56,11 @@ input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;marg
       <p><b>Phone:</b> <span id="profilePhone">-</span></p>
     </div>
     <button id="adminBtn" class="btn btn2 hidden" onclick="window.location.href='ikimina.html'">Ikimina Super Strong (Admin)</button>
+    <button class="back" onclick="history.back()">Back (Subira inyuma)</button>
     <button class="back" onclick="logout()">Sohoka (Logout)</button>
   </section>
 
-  <button class="back" onclick="window.location.href='index.html'">Back (Subira inyuma)</button>
+  <button id="mainBack" class="back" onclick="history.back()">Back (Subira inyuma)</button>
 </div>
 
 <script type="module">
@@ -141,6 +142,7 @@ window.logout = async () => {
   localStorage.removeItem('mbg_name');
   localStorage.removeItem('mbg_phone');
   await signOut(auth);
+  window.location.href = 'index.html';
 };
 
 onAuthStateChanged(auth, async (user) => {
@@ -148,6 +150,7 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById('profilePage').classList.add('hidden');
     document.getElementById('registerPage').classList.add('hidden');
     document.getElementById('loginPage').classList.remove('hidden');
+    document.getElementById('mainBack').classList.remove('hidden');
     return;
   }
   const snap = await getDoc(doc(db, 'users', user.uid));
@@ -163,6 +166,7 @@ onAuthStateChanged(auth, async (user) => {
   document.getElementById('loginPage').classList.add('hidden');
   document.getElementById('registerPage').classList.add('hidden');
   document.getElementById('profilePage').classList.remove('hidden');
+  document.getElementById('mainBack').classList.add('hidden');
   document.getElementById('profileName').textContent = d.name || '-';
   document.getElementById('profilePhone').textContent = d.phone || '-';
   localStorage.setItem('mbg_name', d.name || '');
