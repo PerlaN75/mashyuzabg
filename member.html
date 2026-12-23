@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBG - Umunyamuryango</title>
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="mbg.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
+.logo{width:130px;height:130px;object-fit:cover;border-radius:24px;margin:28px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:30px;color:#f5c542}
+.sub{opacity:.9;margin:6px 0 24px}
+.hidden{display:none}
+input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;margin:8px 0;outline:none}
+.btn{width:100%;padding:17px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
+.btn:active{transform:scale(.98)}
+.link{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin-top:20px}
+.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:28px 0 10px}
+.msg{margin-top:16px;font-size:15px;min-height:20px}
+.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{color:#555;margin:6px 0;font-size:17px}
+</style>
+</head>
+<body>
+<div class="app">
+  <img src="mbg.jpg" alt="MBG Logo" class="logo">
+  <h1>Umunyamuryango</h1>
+  <p class="sub">Member</p>
+
+  <!-- LOGIN -->
+  <section id="loginPage">
+    <input id="loginPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn" onclick="login()">Injira (Login)</button>
+    <p class="msg" id="loginMsg"></p>
+    <button class="link" onclick="showRegister()">Nta konti ufite? Iyandikishe (Register)</button>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="registerPage" class="hidden">
+    <input id="regName" type="text" placeholder="Amazina (Full Name)" autocomplete="name">
+    <input id="regPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
+    <input id="regPassword" type="password" placeholder="Password (nibura inyuguti 6)" autocomplete="new-password">
+    <input id="regPassword2" type="password" placeholder="Subiramo Password" autocomplete="new-password">
+    <button class="btn" onclick="register()">Iyandikishe (Register)</button>
+    <p class="msg" id="regMsg"></p>
+    <button class="link" onclick="showLogin()">Usanzwe ufite konti? Injira (Login)</button>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profilePage" class="hidden">
+    <div class="card">
+      <h2 id="profileName">-</h2>
+      <p id="profilePhone">-</p>
+    </div>
+    <button class="btn" onclick="logout()">Sohoka (Logout)</button>
+  </section>
+
+  <button class="back" onclick="window.location.href='index.html'">Back (Subira inyuma)</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",
+  authDomain: "mashyuzabg.firebaseapp.com",
+  projectId: "mashyuzabg",
+  storageBucket: "mashyuzabg.firebasestorage.app",
+  messagingSenderId: "525005407728",
+  appId: "1:525005407728:web:aa480d3a3eab58020dc935",
+  measurementId: "G-3BRD7C402M"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+function cleanPhone(phone){
+  let p = phone.replace(/[\s-]/g,'');
+  if(p.startsWith('+250')) p = '0' + p.slice(4);
+  if(p.startsWith('250')) p = '0' + p.slice(3);
+  return p;
+}
+function phoneToEmail(phone){
+  return cleanPhone(phone) + '@mbg.app';
+}
+function validPhone(phone){
+  return /^07\d{8}$/.test(cleanPhone(phone));
+}
+
+window.showRegister = () => {
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('registerPage').classList.remove('hidden');
+};
+window.showLogin = () => {
+  document.getElementById('registerPage').classList.add('hidden');
+  document.getElementById('loginPage').classList.remove('hidden');
+};
+
+window.register = async () => {
+  const name = document.getElementById('regName').value.trim();
+  const phone = cleanPhone(document.getElementById('regPhone').value);
+  const pass = document.getElementById('regPassword').value;
+  const pass2 = document.getElementById('regPassword2').value;
+  const msg = document.getElementById('regMsg');
+
+  if(!name){ msg.textContent = 'Andika amazina yawe.'; return; }
+  if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
+  if(pass.length < 6){ msg.textContent = 'Password igomba kuba nibura inyuguti 6.'; return; }
+  if(pass !== pass2){ msg.textContent = 'Password ntizihuye.'; return; }
+
+  msg.textContent = 'Tegereza...';
+  try{
+    const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), pass);
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      name: name,
+      phone: phone,
+      role: 'member',
+      createdAt: serverTimestamp()
+    });
+    msg.textContent = 'Byakunze! Konti yawe yafunguwe.';
+  }catch(e){
+    if(e.code === 'auth/email-already-in-use') msg.textContent = 'Iyi phone isanzwe ifite konti. Injira (Login).';
+    else msg.textContent = 'Habaye ikibazo: ' + e.message;
+  }
+};
+
+window.login = async () => {
+  const phone = cleanPhone(document.getElementById('loginPhone').value);
+  const pass = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+
+  if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
+  if(!pass){ msg.textContent = 'Andika password.'; return; }
+
+  msg.textContent = 'Tegereza...';
+  try{
+    await signInWithEmailAndPassword(auth, phoneToEmail(phone), pass);
+    msg.textContent = '';
+  }catch(e){
+    msg.textContent = 'Phone cyangwa password siyo.';
+  }
+};
+
+window.logout = async () => {
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if(user){
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('registerPage').classList.add('hidden');
+    document.getElementById('profilePage').classList.remove('hidden');
+    try{
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      if(snap.exists()){
+        document.getElementById('profileName').textContent = snap.data().name;
+        document.getElementById('profilePhone').textContent = snap.data().phone;
+      }
+    }catch(e){}
+  }else{
+    document.getElementById('profilePage').classList.add('hidden');
+    document.getElementById('loginPage').classList.remove('hidden');
+  }
+});
+</script>
+</body>
+</html>
