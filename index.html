@@ -92,7 +92,6 @@ const firebaseConfig = {
   appId: "1:525005407728:web:aa480d3a3eab58020dc935",
   measurementId: "G-3BRD7C402M"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -101,17 +100,39 @@ console.log("Firebase connected:", firebaseConfig.projectId);
 </script>
 
 <script>
-function enterApp(){
+function showChoose(){
   document.getElementById('homePage').classList.add('hidden');
   document.getElementById('choosePage').classList.remove('hidden');
 }
-function goHome(){
+function showHome(){
   document.getElementById('choosePage').classList.add('hidden');
   document.getElementById('homePage').classList.remove('hidden');
+}
+function enterApp(){
+  showChoose();
+  history.pushState({page:'choose'}, '', '#choose');
+}
+function goHome(){
+  history.back();
 }
 function openSection(page){
   window.location.href = page;
 }
+
+// Back button / phone back gesture
+window.addEventListener('popstate', function(){
+  if(location.hash === '#choose'){
+    showChoose();
+  }else{
+    showHome();
+  }
+});
+
+// If returning from member.html / ikimina.html / shop.html
+if(location.hash === '#choose'){
+  showChoose();
+}
+
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
