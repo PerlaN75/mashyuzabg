@@ -6,7 +6,7 @@
 <title>MBG - Mashyuza Business Group</title>
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="mbg.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
@@ -29,7 +29,7 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
 
   <!-- PAGE 1: HOME -->
   <section id="homePage">
-    <img src="logo.png" alt="MBG Logo" class="logo">
+    <img src="mbg.jpg" alt="MBG Logo" class="logo">
     <h1>MBG</h1>
     <p class="sub">Mashyuza Business Group</p>
     <button class="btn" onclick="enterApp()">Enter (Injira)</button>
@@ -38,7 +38,7 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
   <!-- PAGE 2: CHOOSE -->
   <section id="choosePage" class="hidden">
     <button class="back" onclick="goHome()">← Back (Subira inyuma)</button>
-    <img src="logo.png" alt="MBG Logo" class="logo" style="width:130px;height:130px;margin-top:8px">
+    <img src="mbg.jpg" alt="MBG Logo" class="logo" style="width:130px;height:130px;margin-top:8px">
     <h1 class="top">MBG</h1>
     <p class="sub">Hitamo aho winjira / Choose where to enter</p>
 
@@ -61,24 +61,25 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
 </div>
 
 <script type="module">
-// Firebase - replace with MBG Firebase config
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE",
-  messagingSenderId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+  apiKey: "AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",
+  authDomain: "mashyuzabg.firebaseapp.com",
+  projectId: "mashyuzabg",
+  storageBucket: "mashyuzabg.firebasestorage.app",
+  messagingSenderId: "525005407728",
+  appId: "1:525005407728:web:aa480d3a3eab58020dc935",
+  measurementId: "G-3BRD7C402M"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 window.MBG = { auth, db };
+console.log("Firebase connected:", firebaseConfig.projectId);
 </script>
 
 <script>
@@ -94,7 +95,7 @@ function openSection(page){
   window.location.href = page;
 }
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
