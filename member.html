@@ -24,6 +24,7 @@ input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;marg
 .card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .card h2{font-size:22px;margin-bottom:8px}
 .card p{color:#555;margin:6px 0;font-size:17px}
+.card b{color:#0b3d2e}
 </style>
 </head>
 <body>
@@ -32,7 +33,6 @@ input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;marg
   <h1>Umunyamuryango</h1>
   <p class="sub">Member</p>
 
-  <!-- LOGIN -->
   <section id="loginPage">
     <input id="loginPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
     <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
@@ -41,9 +41,8 @@ input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;marg
     <button class="link" onclick="showRegister()">Nta konti ufite? Iyandikishe (Register)</button>
   </section>
 
-  <!-- REGISTER -->
   <section id="registerPage" class="hidden">
-    <input id="regName" type="text" placeholder="Amazina (Full Name)" autocomplete="name">
+    <input id="regName" type="text" placeholder="Amazina yombi (Full Name)" autocomplete="name">
     <input id="regPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
     <input id="regPassword" type="password" placeholder="Password (nibura inyuguti 6)" autocomplete="new-password">
     <input id="regPassword2" type="password" placeholder="Subiramo Password" autocomplete="new-password">
@@ -52,11 +51,11 @@ input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;marg
     <button class="link" onclick="showLogin()">Usanzwe ufite konti? Injira (Login)</button>
   </section>
 
-  <!-- PROFILE -->
   <section id="profilePage" class="hidden">
     <div class="card">
       <h2 id="profileName">-</h2>
-      <p id="profilePhone">-</p>
+      <p><b>Phone:</b> <span id="profilePhone">-</span></p>
+      <p><b>Urwego (Role):</b> <span id="profileRole">member</span></p>
     </div>
     <button class="btn" onclick="logout()">Sohoka (Logout)</button>
   </section>
@@ -89,12 +88,8 @@ function cleanPhone(phone){
   if(p.startsWith('250')) p = '0' + p.slice(3);
   return p;
 }
-function phoneToEmail(phone){
-  return cleanPhone(phone) + '@mbg.app';
-}
-function validPhone(phone){
-  return /^07\d{8}$/.test(cleanPhone(phone));
-}
+function phoneToEmail(phone){ return cleanPhone(phone) + '@mbg.app'; }
+function validPhone(phone){ return /^07\d{8}$/.test(cleanPhone(phone)); }
 
 window.showRegister = () => {
   document.getElementById('loginPage').classList.add('hidden');
@@ -106,13 +101,13 @@ window.showLogin = () => {
 };
 
 window.register = async () => {
-  const name = document.getElementById('regName').value.trim();
+  const name = document.getElementById('regName').value.trim().replace(/\s+/g,' ');
   const phone = cleanPhone(document.getElementById('regPhone').value);
   const pass = document.getElementById('regPassword').value;
   const pass2 = document.getElementById('regPassword2').value;
   const msg = document.getElementById('regMsg');
 
-  if(!name){ msg.textContent = 'Andika amazina yawe.'; return; }
+  if(name.length < 3){ msg.textContent = 'Andika amazina yombi.'; return; }
   if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
   if(pass.length < 6){ msg.textContent = 'Password igomba kuba nibura inyuguti 6.'; return; }
   if(pass !== pass2){ msg.textContent = 'Password ntizihuye.'; return; }
@@ -126,6 +121,8 @@ window.register = async () => {
       role: 'member',
       createdAt: serverTimestamp()
     });
+    localStorage.setItem('mbg_name', name);
+    localStorage.setItem('mbg_phone', phone);
     msg.textContent = 'Byakunze! Konti yawe yafunguwe.';
   }catch(e){
     if(e.code === 'auth/email-already-in-use') msg.textContent = 'Iyi phone isanzwe ifite konti. Injira (Login).';
@@ -137,10 +134,8 @@ window.login = async () => {
   const phone = cleanPhone(document.getElementById('loginPhone').value);
   const pass = document.getElementById('loginPassword').value;
   const msg = document.getElementById('loginMsg');
-
   if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
   if(!pass){ msg.textContent = 'Andika password.'; return; }
-
   msg.textContent = 'Tegereza...';
   try{
     await signInWithEmailAndPassword(auth, phoneToEmail(phone), pass);
@@ -151,6 +146,8 @@ window.login = async () => {
 };
 
 window.logout = async () => {
+  localStorage.removeItem('mbg_name');
+  localStorage.removeItem('mbg_phone');
   await signOut(auth);
 };
 
@@ -159,13 +156,16 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById('loginPage').classList.add('hidden');
     document.getElementById('registerPage').classList.add('hidden');
     document.getElementById('profilePage').classList.remove('hidden');
-    try{
-      const snap = await getDoc(doc(db, 'users', user.uid));
-      if(snap.exists()){
-        document.getElementById('profileName').textContent = snap.data().name;
-        document.getElementById('profilePhone').textContent = snap.data().phone;
-      }
-    }catch(e){}
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if(snap.exists()){
+      const d = snap.data();
+      document.getElementById('profileName').textContent = d.name || '-';
+      document.getElementById('profilePhone').textContent = d.phone || '-';
+      document.getElementById('profileRole').textContent = d.role || 'member';
+      localStorage.setItem('mbg_name', d.name || '');
+      localStorage.setItem('mbg_phone', d.phone || '');
+      localStorage.setItem('mbg_role', d.role || 'member');
+    }
   }else{
     document.getElementById('profilePage').classList.add('hidden');
     document.getElementById('loginPage').classList.remove('hidden');
