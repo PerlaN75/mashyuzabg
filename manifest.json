@@ -1,0 +1,26 @@
+{
+  "name": "MBG - Mashyuza Business Group",
+  "short_name": "MBG",
+  "description": "Ikimina Super Strong, Shop, Umunyamuryango",
+  "lang": "rw",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3d2e",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    {
+      "src": "mbg.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "mbg.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
