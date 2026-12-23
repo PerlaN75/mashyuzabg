@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MBG - Umunyamuryango</title>
+<title>MBG - Mashyuza Business Group</title>
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mbg.jpg">
@@ -11,66 +11,77 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
 .app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
-.logo{width:130px;height:130px;object-fit:cover;border-radius:24px;margin:28px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-h1{font-size:30px;color:#f5c542}
-.sub{opacity:.9;margin:6px 0 24px}
-.hidden{display:none}
-input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;margin:8px 0;outline:none}
-.btn{width:100%;padding:17px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
+.logo{width:260px;height:260px;object-fit:cover;border-radius:28px;margin:48px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:34px;letter-spacing:2px;color:#f5c542}
+.sub{opacity:.9;margin:6px 0 28px}
+.btn{width:100%;padding:18px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:20px;font-weight:bold;cursor:pointer}
 .btn:active{transform:scale(.98)}
-.btn2{background:#fff}
-.link{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin-top:20px}
+.hidden{display:none}
+.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.card h2{font-size:22px;margin-bottom:6px}
+.card p{color:#555}
+.top{margin:18px 0 8px}
 .back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:28px 0 10px}
-.msg{margin-top:16px;font-size:15px;min-height:20px}
-.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.card h2{font-size:22px;margin-bottom:8px}
-.card p{color:#555;margin:6px 0;font-size:17px}
-.card b{color:#0b3d2e}
+.purpose{margin:36px 0 0}
+.purpose h3{color:#f5c542;font-family:Georgia,serif;font-size:19px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;transform:translateX(-45px)}
+.purpose-list{display:flex;flex-direction:column;gap:12px;align-items:center}
+.purpose-item{font-size:18px;font-weight:bold}
+.purpose-item span{font-size:22px;margin-right:10px}
+.footer{margin:38px 0 10px;font-size:13px;opacity:.75;letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="app">
-  <img src="mbg.jpg" alt="MBG Logo" class="logo">
-  <h1>Umunyamuryango</h1>
-  <p class="sub">Member</p>
 
-  <!-- LOGIN -->
-  <section id="loginPage">
-    <input id="loginPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
-    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-    <button class="btn" onclick="login()">Injira (Login)</button>
-    <p class="msg" id="loginMsg"></p>
-    <button class="link" onclick="showRegister()">Nta konti ufite? Iyandikishe (Register)</button>
-  </section>
+  <!-- PAGE 1: HOME -->
+  <section id="homePage">
+    <img src="mbg.jpg" alt="MBG Logo" class="logo">
+    <h1>MBG</h1>
+    <p class="sub">Mashyuza Business Group</p>
+    <button class="btn" onclick="enterApp()">Enter (Injira)</button>
 
-  <!-- REGISTER -->
-  <section id="registerPage" class="hidden">
-    <input id="regName" type="text" placeholder="Amazina yombi (Full Name)" autocomplete="name">
-    <input id="regPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
-    <input id="regPassword" type="password" placeholder="Password (nibura inyuguti 6)" autocomplete="new-password">
-    <input id="regPassword2" type="password" placeholder="Subiramo Password" autocomplete="new-password">
-    <button class="btn" onclick="register()">Iyandikishe (Register)</button>
-    <p class="msg" id="regMsg"></p>
-    <button class="link" onclick="showLogin()">Usanzwe ufite konti? Injira (Login)</button>
-  </section>
-
-  <!-- PROFILE -->
-  <section id="profilePage" class="hidden">
-    <div class="card">
-      <h2 id="profileName">-</h2>
-      <p><b>Phone:</b> <span id="profilePhone">-</span></p>
+    <div class="purpose">
+      <h3>Purpose</h3>
+      <div class="purpose-list">
+        <div class="purpose-item"><span>💰</span>Saving</div>
+        <div class="purpose-item"><span>🛡️</span>Ingoboka</div>
+        <div class="purpose-item"><span>💼</span>Business</div>
+      </div>
     </div>
-    <button id="adminBtn" class="btn btn2 hidden" onclick="window.location.href='ikimina.html'">Ikimina Super Strong (Admin)</button>
-    <button class="btn" onclick="logout()">Sohoka (Logout)</button>
+
+    <p class="footer">© 2027 &nbsp; Kigali, Rwanda</p>
   </section>
 
-  <button class="back" onclick="window.location.href='index.html'">Back (Subira inyuma)</button>
+  <!-- PAGE 2: CHOOSE -->
+  <section id="choosePage" class="hidden">
+    <img src="mbg.jpg" alt="MBG Logo" class="logo" style="width:130px;height:130px;margin-top:28px">
+    <h1 class="top">MBG</h1>
+    <p class="sub">Hitamo aho winjira / Choose where to enter</p>
+
+    <div class="card" onclick="openSection('ikimina.html')">
+      <h2>🧺 Ikimina Super Strong</h2>
+      <p>Kuzigama + Ingoboka</p>
+    </div>
+
+    <div class="card" onclick="openSection('shop.html')">
+      <h2>🛒 Shop (Iduka)</h2>
+      <p>Guhaha</p>
+    </div>
+
+    <div class="card" onclick="openSection('member.html')">
+      <h2>👤 Umunyamuryango</h2>
+      <p>Member / Umwirondoro wanjye</p>
+    </div>
+
+    <button class="back" onclick="goHome()">Back (Subira inyuma)</button>
+  </section>
+
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",
@@ -81,115 +92,29 @@ const firebaseConfig = {
   appId: "1:525005407728:web:aa480d3a3eab58020dc935",
   measurementId: "G-3BRD7C402M"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+window.MBG = { auth, db };
+console.log("Firebase connected:", firebaseConfig.projectId);
+</script>
 
-function cleanPhone(phone){
-  let p = phone.replace(/[\s-]/g,'');
-  if(p.startsWith('+250')) p = '0' + p.slice(4);
-  if(p.startsWith('250')) p = '0' + p.slice(3);
-  return p;
+<script>
+function enterApp(){
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('choosePage').classList.remove('hidden');
 }
-function phoneToEmail(phone){ return cleanPhone(phone) + '@mbg.app'; }
-function validPhone(phone){ return /^07\d{8}$/.test(cleanPhone(phone)); }
-
-window.showRegister = () => {
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('registerPage').classList.remove('hidden');
-};
-window.showLogin = () => {
-  document.getElementById('registerPage').classList.add('hidden');
-  document.getElementById('loginPage').classList.remove('hidden');
-};
-
-window.register = async () => {
-  const name = document.getElementById('regName').value.trim().replace(/\s+/g,' ');
-  const phone = cleanPhone(document.getElementById('regPhone').value);
-  const pass = document.getElementById('regPassword').value;
-  const pass2 = document.getElementById('regPassword2').value;
-  const msg = document.getElementById('regMsg');
-  if(name.length < 3){ msg.textContent = 'Andika amazina yombi.'; return; }
-  if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
-  if(pass.length < 6){ msg.textContent = 'Password igomba kuba nibura inyuguti 6.'; return; }
-  if(pass !== pass2){ msg.textContent = 'Password ntizihuye.'; return; }
-  msg.textContent = 'Tegereza...';
-  try{
-    const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), pass);
-    await setDoc(doc(db, 'users', cred.user.uid), {
-      name: name,
-      phone: phone,
-      role: 'member',
-      createdAt: serverTimestamp()
-    });
-    msg.textContent = 'Byakunze! Konti yawe yafunguwe.';
-  }catch(e){
-    msg.textContent = e.code === 'auth/email-already-in-use'
-      ? 'Iyi phone isanzwe ifite konti. Injira (Login).'
-      : 'Habaye ikibazo: ' + e.message;
-  }
-};
-
-window.login = async () => {
-  const phone = cleanPhone(document.getElementById('loginPhone').value);
-  const pass = document.getElementById('loginPassword').value;
-  const msg = document.getElementById('loginMsg');
-  if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
-  if(!pass){ msg.textContent = 'Andika password.'; return; }
-  msg.textContent = 'Tegereza...';
-  try{
-    await signInWithEmailAndPassword(auth, phoneToEmail(phone), pass);
-    msg.textContent = '';
-  }catch(e){
-    msg.textContent = 'Phone cyangwa password siyo.';
-  }
-};
-
-window.logout = async () => {
-  localStorage.removeItem('mbg_name');
-  localStorage.removeItem('mbg_phone');
-  await signOut(auth);
-};
-
-onAuthStateChanged(auth, async (user) => {
-  if(!user){
-    document.getElementById('profilePage').classList.add('hidden');
-    document.getElementById('registerPage').classList.add('hidden');
-    document.getElementById('loginPage').classList.remove('hidden');
-    return;
-  }
-
-  const snap = await getDoc(doc(db, 'users', user.uid));
-  if(!snap.exists()){
-    await signOut(auth);
-    return;
-  }
-  const d = snap.data();
-
-  // Umukozi is NOT a member, blocked here
-  if(d.role === 'umukozi'){
-    await signOut(auth);
-    document.getElementById('loginMsg').textContent =
-      'Umukozi akoresha page y\'Ikimina gusa.';
-    return;
-  }
-
-  // Member and Admin both allowed here
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('registerPage').classList.add('hidden');
-  document.getElementById('profilePage').classList.remove('hidden');
-  document.getElementById('profileName').textContent = d.name || '-';
-  document.getElementById('profilePhone').textContent = d.phone || '-';
-  localStorage.setItem('mbg_name', d.name || '');
-  localStorage.setItem('mbg_phone', d.phone || '');
-
-  // Extra button only for Admin
-  if(d.role === 'admin'){
-    document.getElementById('adminBtn').classList.remove('hidden');
-  }else{
-    document.getElementById('adminBtn').classList.add('hidden');
-  }
-});
+function goHome(){
+  document.getElementById('choosePage').classList.add('hidden');
+  document.getElementById('homePage').classList.remove('hidden');
+}
+function openSection(page){
+  window.location.href = page;
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
