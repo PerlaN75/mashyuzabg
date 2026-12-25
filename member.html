@@ -17,7 +17,6 @@ h1{font-size:30px;color:#f5c542;margin-bottom:24px}
 input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;margin:8px 0;outline:none}
 .btn{width:100%;padding:17px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
 .btn:active{transform:scale(.98)}
-.btn2{background:#fff}
 .link{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin-top:20px}
 .back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:28px 0 10px;display:block;width:100%}
 .msg{margin-top:16px;font-size:15px;min-height:20px}
@@ -55,11 +54,10 @@ input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;marg
       <h2 id="profileName">-</h2>
       <p><b>Phone:</b> <span id="profilePhone">-</span></p>
     </div>
-    <button id="adminBtn" class="btn btn2 hidden" onclick="window.location.href='ikimina.html'">Ikimina Super Strong (Admin)</button>
-    <button class="back" onclick="logout()">Sohoka (Logout)</button>
+    <button class="back" onclick="logout()">Logout</button>
   </section>
 
-  <button class="back" onclick="history.back()">Back (Subira inyuma)</button>
+  <button class="back" onclick="history.back()">Go back</button>
 </div>
 
 <script type="module">
@@ -168,12 +166,6 @@ onAuthStateChanged(auth, async (user) => {
   document.getElementById('profilePhone').textContent = d.phone || '-';
   localStorage.setItem('mbg_name', d.name || '');
   localStorage.setItem('mbg_phone', d.phone || '');
-
-  if(d.role === 'admin'){
-    document.getElementById('adminBtn').classList.remove('hidden');
-  }else{
-    document.getElementById('adminBtn').classList.add('hidden');
-  }
 });
 </script>
 </body>
