@@ -32,14 +32,11 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
 </head>
 <body>
 <div class="app">
-
-  <!-- PAGE 1: HOME -->
   <section id="homePage">
     <img src="mbg.jpg" alt="MBG Logo" class="logo">
     <h1>MBG</h1>
     <p class="sub">Mashyuza Business Group</p>
     <button class="btn" onclick="enterApp()">Enter (Injira)</button>
-
     <div class="purpose">
       <h3>Purpose</h3>
       <div class="purpose-list">
@@ -48,41 +45,33 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
         <div class="purpose-item"><span>💼</span>Business</div>
       </div>
     </div>
-
     <p class="footer">© 2027 &nbsp; Kigali, Rwanda</p>
   </section>
 
-  <!-- PAGE 2: CHOOSE -->
   <section id="choosePage" class="hidden">
     <img src="mbg.jpg" alt="MBG Logo" class="logo" style="width:130px;height:130px;margin-top:28px">
     <h1 class="top">MBG</h1>
     <p class="sub">Hitamo aho winjira / Choose where to enter</p>
-
     <div class="card" onclick="openSection('ikimina.html')">
       <h2>🧺 Ikimina Super Strong</h2>
       <p>Kuzigama + Ingoboka</p>
     </div>
-
     <div class="card" onclick="openSection('shop.html')">
       <h2>🛒 Shop (Iduka)</h2>
       <p>Guhaha</p>
     </div>
-
     <div class="card" onclick="openSection('member.html')">
       <h2>👤 Umunyamuryango</h2>
       <p>Member / Umwirondoro wanjye</p>
     </div>
-
-    <button class="back" onclick="goHome()">Back (Subira inyuma)</button>
+    <button class="back" onclick="goHome()">Go back</button>
   </section>
-
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",
   authDomain: "mashyuzabg.firebaseapp.com",
@@ -118,8 +107,6 @@ function goHome(){
 function openSection(page){
   window.location.href = page;
 }
-
-// Back button / phone back gesture
 window.addEventListener('popstate', function(){
   if(location.hash === '#choose'){
     showChoose();
@@ -127,12 +114,9 @@ window.addEventListener('popstate', function(){
     showHome();
   }
 });
-
-// If returning from member.html / ikimina.html / shop.html
 if(location.hash === '#choose'){
   showChoose();
 }
-
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
