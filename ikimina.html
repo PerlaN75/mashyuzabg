@@ -26,11 +26,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <body>
 <header><h2>🧺 Ikimina Super Strong</h2><div id="who">Hitamo / Choose</div></header>
 <div id="msg"></div>
-
 <section id="loginPage" class="active">
 <div id="chooseRole" class="card">
 <h3 style="text-align:center">Winjira nka nde?</h3>
-<button class="roleBtn" onclick="choose('admin')">👑 Manager<small>Username: Manager</small></button>
+<button class="roleBtn" onclick="choose('manager')">👑 Manager<small>Username: Manager</small></button>
 <button class="roleBtn" onclick="choose('accountant')">🧮 Accountant<small>Username: Accountant</small></button>
 <button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Subira inyuma</button>
 </div>
@@ -42,7 +41,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="backChoose()">Subira</button>
 </div>
 </section>
-
 <div id="app" class="hidden">
 <nav>
 <button class="active" onclick="show('members',this)">Members</button>
@@ -69,7 +67,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <section id="savings"><div class="card"><h3>Savings</h3><p class="total" id="svTotal"></p><div id="savingsList"></div></div></section>
 <section id="ingoboka"><div class="card"><h3>Ingoboka</h3><p class="total" id="inTotal"></p><div id="ingobokaList"></div></div></section>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -83,10 +80,10 @@ function show(id,btn){document.querySelectorAll('#app section').forEach(s=>s.cla
 function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeout(()=>e.textContent='',5000);}
 const fmt=n=>Number(n||0).toLocaleString()+' RWF';
 svMonth.value=new Date().toISOString().slice(0,7);inMonth.value=new Date().toISOString().slice(0,7);
-function choose(role){chosenRole=role;sessionStorage.setItem('ikiminaRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=role==='admin'?'👑 Manager Login':'🧮 Accountant Login';username.value=role==='admin'?'Manager':'Accountant';password.value='';password.focus();}
+function choose(role){chosenRole=role;sessionStorage.setItem('ikiminaRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=role==='manager'?'👑 Manager Login':'🧮 Accountant Login';username.value=role==='manager'?'Manager':'Accountant';password.value='';password.focus();}
 function backChoose(){loginForm.classList.add('hidden');chooseRole.classList.remove('hidden');}
 async function login(){
-  const email=chosenRole==='admin'?'manager@mashyuzabg.app':'accountant@mashyuzabg.app';
+  const email=chosenRole==='manager'?'niyopiella75@gmail.com':'inezarose25@gmail.com';
   try{await auth.signInWithEmailAndPassword(email,password.value);}
   catch(e){alert('Password siyo / Login failed');}
 }
@@ -96,10 +93,10 @@ auth.onAuthStateChanged(async user=>{
   const doc=await db.collection('users').doc(user.uid).get();
   if(!doc.exists){alert('Nta profile muri users');await auth.signOut();return;}
   myData=doc.data();me=user;
-  if(!['admin','accountant'].includes(myData.role)){alert('Iyi konti si Manager cyangwa Accountant');await auth.signOut();return;}
-  if(chosenRole&&chosenRole!==myData.role){alert('Wahisemo '+(chosenRole==='admin'?'Manager':'Accountant')+', ariko iyi konti ni '+myData.role);await auth.signOut();return;}
+  if(!['manager','accountant'].includes(myData.role)){alert('Iyi konti si Manager cyangwa Accountant');await auth.signOut();return;}
+  if(chosenRole&&chosenRole!==myData.role){alert('Wahisemo '+(chosenRole==='manager'?'Manager':'Accountant')+', ariko iyi konti ni '+myData.role);await auth.signOut();return;}
   canWrite=myData.role==='accountant';
-  who.textContent=(myData.name||user.email)+' | '+(myData.role==='admin'?'Manager':'Accountant')+(canWrite?'':' | Read only');
+  who.textContent=(myData.name||user.email)+' | '+(myData.role==='manager'?'Manager':'Accountant')+(canWrite?'':' | Read only');
   loginPage.classList.remove('active');app.classList.remove('hidden');
   document.querySelectorAll('.writeOnly').forEach(e=>e.style.display=canWrite?'':'none');
   if(!listening){listening=true;listen();}
