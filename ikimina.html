@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 .toggle{padding:6px 10px;border:0;border-radius:6px;background:#f5c542;cursor:pointer;font-weight:bold}
 .total{font-size:17px;font-weight:bold;color:#0b3d2e}
 .roleBtn{width:100%;padding:20px;margin:8px 0;border:0;border-radius:14px;background:#0b3d2e;color:#fff;font-size:20px;font-weight:bold;cursor:pointer}
-.roleBtn small{display:block;font-size:13px;color:#f5c542;margin-top:4px}.hidden{display:none!important}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -28,17 +28,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <div id="msg"></div>
 <section id="loginPage" class="active">
 <div id="chooseRole" class="card">
-<h3 style="text-align:center">Winjira nka nde?</h3>
-<button class="roleBtn" onclick="choose('manager')">👑 Manager<small>Username: Manager</small></button>
-<button class="roleBtn" onclick="choose('accountant')">🧮 Accountant<small>Username: Accountant</small></button>
-<button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Subira inyuma</button>
+<h3 style="text-align:center">Hitamo aho winjira</h3>
+<button class="roleBtn" onclick="choose('manager')">👑 Manager</button>
+<button class="roleBtn" onclick="choose('accountant')">🧮 Accountant</button>
+<button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Go back</button>
 </div>
 <div id="loginForm" class="card hidden">
 <h3 id="loginTitle"></h3>
 <label>Username</label><input id="username" type="text" readonly>
 <label>Password</label><input id="password" type="password" placeholder="Password">
 <button class="save" onclick="login()">Injira / Login</button>
-<button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="backChoose()">Subira</button>
+<button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="backChoose()">Go back</button>
 </div>
 </section>
 <div id="app" class="hidden">
