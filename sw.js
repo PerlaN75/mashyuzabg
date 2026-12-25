@@ -1,7 +1,10 @@
-const CACHE = "mbg-v1";
+const CACHE = "mbg-v2";
 const FILES = [
   "/",
   "/index.html",
+  "/ikimina.html",
+  "/shop.html",
+  "/member.html",
   "/manifest.json",
   "/mbg.jpg"
 ];
