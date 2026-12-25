@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikimina Super Strong - MBG</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#0b3d2e;color:#fff;padding:14px;text-align:center}
+header h2{margin:0;color:#f5c542}#who{font-size:13px;opacity:.9}
+nav{display:flex;gap:6px;padding:10px;flex-wrap:wrap;justify-content:center}
+nav button{padding:10px 14px;border:0;border-radius:8px;background:#ddd;cursor:pointer}
+nav button.active{background:#0b3d2e;color:#fff}
+section{display:none;max-width:800px;margin:auto;padding:12px}section.active{display:block}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button.save{width:100%;padding:13px;border:0;border-radius:8px;background:#0b3d2e;color:#f5c542;font-size:16px;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+#msg{text-align:center;font-weight:bold;padding:8px}.paid{color:green;font-weight:bold}.unpaid{color:red;font-weight:bold}
+.toggle{padding:6px 10px;border:0;border-radius:6px;background:#f5c542;cursor:pointer;font-weight:bold}
+.total{font-size:17px;font-weight:bold;color:#0b3d2e}
+.roleBtn{width:100%;padding:20px;margin:8px 0;border:0;border-radius:14px;background:#0b3d2e;color:#fff;font-size:20px;font-weight:bold;cursor:pointer}
+.roleBtn small{display:block;font-size:13px;color:#f5c542;margin-top:4px}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><h2>🧺 Ikimina Super Strong</h2><div id="who">Hitamo / Choose</div></header>
+<div id="msg"></div>
+
+<section id="loginPage" class="active">
+<div id="chooseRole" class="card">
+<h3 style="text-align:center">Winjira nka nde?</h3>
+<button class="roleBtn" onclick="choose('admin')">👑 Manager<small>Username: Manager</small></button>
+<button class="roleBtn" onclick="choose('accountant')">🧮 Accountant<small>Username: Accountant</small></button>
+<button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Subira inyuma</button>
+</div>
+<div id="loginForm" class="card hidden">
+<h3 id="loginTitle"></h3>
+<label>Username</label><input id="username" type="text" readonly>
+<label>Password</label><input id="password" type="password" placeholder="Password">
+<button class="save" onclick="login()">Injira / Login</button>
+<button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="backChoose()">Subira</button>
+</div>
+</section>
+
+<div id="app" class="hidden">
+<nav>
+<button class="active" onclick="show('members',this)">Members</button>
+<button class="writeOnly" onclick="show('record',this)">Record</button>
+<button onclick="show('savings',this)">Savings</button>
+<button onclick="show('ingoboka',this)">Ingoboka</button>
+<button onclick="location.href='index.html#choose'">Subira</button>
+<button onclick="logout()">Sohoka</button>
+</nav>
+<section id="members" class="active"><div class="card"><h3>Members</h3><div id="memberList"></div></div></section>
+<section id="record">
+<div class="card"><h3>💰 Record Savings</h3>
+<label>Member</label><select id="svMember"></select>
+<label>Amount (RWF)</label><input id="svAmount" type="number" min="1">
+<label>Month</label><input id="svMonth" type="month">
+<button class="save" onclick="saveSavings()">Save Savings</button></div>
+<div class="card"><h3>🛡️ Record Ingoboka</h3>
+<label>Member</label><select id="inMember"></select>
+<label>Amount (RWF)</label><input id="inAmount" type="number" min="1">
+<label>Month</label><input id="inMonth" type="month">
+<label>Status</label><select id="inStatus"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select>
+<button class="save" onclick="saveIngoboka()">Save Ingoboka</button></div>
+</section>
+<section id="savings"><div class="card"><h3>Savings</h3><p class="total" id="svTotal"></p><div id="savingsList"></div></div></section>
+<section id="ingoboka"><div class="card"><h3>Ingoboka</h3><p class="total" id="inTotal"></p><div id="ingobokaList"></div></div></section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",authDomain:"mashyuzabg.firebaseapp.com",projectId:"mashyuzabg",storageBucket:"mashyuzabg.firebasestorage.app",messagingSenderId:"525005407728",appId:"1:525005407728:web:aa480d3a3eab58020dc935",measurementId:"G-3BRD7C402M"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+let me=null,myData=null,canWrite=false,chosenRole=sessionStorage.getItem('ikiminaRole')||'';
+let members=[],savings=[],ingoboka=[],listening=false;
+function show(id,btn){document.querySelectorAll('#app section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');}
+function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeout(()=>e.textContent='',5000);}
+const fmt=n=>Number(n||0).toLocaleString()+' RWF';
+svMonth.value=new Date().toISOString().slice(0,7);inMonth.value=new Date().toISOString().slice(0,7);
+function choose(role){chosenRole=role;sessionStorage.setItem('ikiminaRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=role==='admin'?'👑 Manager Login':'🧮 Accountant Login';username.value=role==='admin'?'Manager':'Accountant';password.value='';password.focus();}
+function backChoose(){loginForm.classList.add('hidden');chooseRole.classList.remove('hidden');}
+async function login(){
+  const email=chosenRole==='admin'?'manager@mashyuzabg.app':'accountant@mashyuzabg.app';
+  try{await auth.signInWithEmailAndPassword(email,password.value);}
+  catch(e){alert('Password siyo / Login failed');}
+}
+function logout(){sessionStorage.removeItem('ikiminaRole');auth.signOut().then(()=>location.reload());}
+auth.onAuthStateChanged(async user=>{
+  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='Hitamo / Choose';return;}
+  const doc=await db.collection('users').doc(user.uid).get();
+  if(!doc.exists){alert('Nta profile muri users');await auth.signOut();return;}
+  myData=doc.data();me=user;
+  if(!['admin','accountant'].includes(myData.role)){alert('Iyi konti si Manager cyangwa Accountant');await auth.signOut();return;}
+  if(chosenRole&&chosenRole!==myData.role){alert('Wahisemo '+(chosenRole==='admin'?'Manager':'Accountant')+', ariko iyi konti ni '+myData.role);await auth.signOut();return;}
+  canWrite=myData.role==='accountant';
+  who.textContent=(myData.name||user.email)+' | '+(myData.role==='admin'?'Manager':'Accountant')+(canWrite?'':' | Read only');
+  loginPage.classList.remove('active');app.classList.remove('hidden');
+  document.querySelectorAll('.writeOnly').forEach(e=>e.style.display=canWrite?'':'none');
+  if(!listening){listening=true;listen();}
+});
+function listen(){
+  db.collection('users').onSnapshot(s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));const opts=members.map(m=>`<option value="${m.id}">${m.name||m.email} (${m.role||'member'})</option>`).join('');svMember.innerHTML=opts;inMember.innerHTML=opts;renderMembers();},e=>msg('❌ '+e.message));
+  db.collection('savings').orderBy('createdAt','desc').onSnapshot(s=>{savings=s.docs.map(d=>({id:d.id,...d.data()}));svTotal.textContent='Total Savings: '+fmt(savings.reduce((a,x)=>a+(+x.amount||0),0));savingsList.innerHTML='<table><tr><th>Member</th><th>Amount</th><th>Month</th><th>By</th></tr>'+savings.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.amount)}</td><td>${x.month||''}</td><td>${x.byName||''}</td></tr>`).join('')+'</table>';renderMembers();},e=>msg('❌ '+e.message));
+  db.collection('ingoboka').orderBy('createdAt','desc').onSnapshot(s=>{ingoboka=s.docs.map(d=>({id:d.id,...d.data()}));const paid=ingoboka.filter(x=>x.status==='paid').reduce((a,x)=>a+(+x.amount||0),0);const unpaid=ingoboka.filter(x=>x.status!=='paid').reduce((a,x)=>a+(+x.amount||0),0);inTotal.textContent=`Paid: ${fmt(paid)} | Unpaid: ${fmt(unpaid)}`;ingobokaList.innerHTML='<table><tr><th>Member</th><th>Amount</th><th>Month</th><th>Status</th><th></th></tr>'+ingoboka.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.amount)}</td><td>${x.month||''}</td><td class="${x.status==='paid'?'paid':'unpaid'}">${x.status}</td><td>${canWrite?`<button class="toggle" onclick="toggleIngoboka('${x.id}','${x.status}')">${x.status==='paid'?'Set Unpaid':'Set Paid'}</button>`:''}</td></tr>`).join('')+'</table>';renderMembers();},e=>msg('❌ '+e.message));
+}
+function renderMembers(){if(!members.length)return;memberList.innerHTML='<table><tr><th>Name</th><th>Phone</th><th>Role</th><th>Savings</th><th>Ingoboka Unpaid</th></tr>'+members.map(m=>{const sv=savings.filter(x=>x.uid===m.id).reduce((a,x)=>a+(+x.amount||0),0);const un=ingoboka.filter(x=>x.uid===m.id&&x.status!=='paid').reduce((a,x)=>a+(+x.amount||0),0);return `<tr><td>${m.name||m.email||''}</td><td>${m.phone||''}</td><td>${m.role||'member'}</td><td>${fmt(sv)}</td><td class="${un?'unpaid':''}">${fmt(un)}</td></tr>`;}).join('')+'</table>';}
+async function saveSavings(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===svMember.value),amount=+svAmount.value;if(!m||amount<1||!svMonth.value)return alert('Uzuza neza');if(!confirm(`Savings: ${m.name} ${fmt(amount)} (${svMonth.value})?`))return;await db.collection('savings').add({uid:m.id,name:m.name||m.email,amount,month:svMonth.value,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});svAmount.value='';msg('✅ Savings saved');}
+async function saveIngoboka(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===inMember.value),amount=+inAmount.value;if(!m||amount<1||!inMonth.value)return alert('Uzuza neza');if(!confirm(`Ingoboka: ${m.name} ${fmt(amount)} (${inMonth.value}) - ${inStatus.value}?`))return;await db.collection('ingoboka').add({uid:m.id,name:m.name||m.email,amount,month:inMonth.value,status:inStatus.value,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});inAmount.value='';msg('✅ Ingoboka saved');}
+async function toggleIngoboka(id,status){if(!canWrite)return alert('Read only');const next=status==='paid'?'unpaid':'paid';if(!confirm('Change to '+next+'?'))return;await db.collection('ingoboka').doc(id).update({status:next,updatedById:me.uid,updatedByName:myData.name||me.email,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});msg('✅ Ingoboka '+next);}
+</script>
+</body>
+</html>
