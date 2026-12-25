@@ -17,17 +17,23 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
 .btn{width:100%;padding:18px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:20px;font-weight:bold;cursor:pointer}
 .btn:active{transform:scale(.98)}
 .hidden{display:none}
-.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.card h2{font-size:22px;margin-bottom:6px}
+.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:20px 18px;margin:12px 0;text-align:left;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.card:active{transform:scale(.98)}
+.card h2{font-size:22px;margin-bottom:4px}
 .card p{color:#555}
-.top{margin:18px 0 8px}
-.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:28px 0 10px}
+.top{margin:14px 0 4px}
+.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:24px 0 10px}
 .purpose{margin:36px 0 0}
 .purpose h3{color:#f5c542;font-family:Georgia,serif;font-size:19px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;transform:translateX(-45px)}
 .purpose-list{display:flex;flex-direction:column;gap:12px;align-items:center}
 .purpose-item{font-size:18px;font-weight:bold}
 .purpose-item span{font-size:22px;margin-right:10px}
 .footer{margin:38px 0 10px;font-size:13px;opacity:.75;letter-spacing:1px}
+.includes{background:rgba(255,255,255,.08);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:16px;margin:14px 0 24px;text-align:left}
+.includes .incTitle{color:#f5c542;font-weight:bold;text-align:center;margin-bottom:12px;font-size:16px}
+.includes .incItem{font-size:16px;margin:10px 0;line-height:1.4}
+.includes .incItem span{color:#f5c542;font-weight:bold}
+.chooseTitle{font-size:21px;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -49,21 +55,34 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
   </section>
 
   <section id="choosePage" class="hidden">
-    <img src="mbg.jpg" alt="MBG Logo" class="logo" style="width:130px;height:130px;margin-top:28px">
+    <img src="mbg.jpg" alt="MBG Logo" class="logo" style="width:110px;height:110px;margin-top:20px">
     <h1 class="top">MBG</h1>
-    <p class="sub">Hitamo aho winjira / Choose where to enter</p>
-    <div class="card" onclick="openSection('ikimina.html')">
-      <h2>🧺 Ikimina Super Strong</h2>
-      <p>Kuzigama + Ingoboka</p>
+
+    <div class="includes">
+      <p class="incTitle">Mashyuza Business Group (MBG) includes:</p>
+      <div class="incItem"><span>•</span> 🧺 <b>Ikimina Super Strong</b><br>&nbsp;&nbsp;&nbsp;(Savings and Ingoboka)</div>
+      <div class="incItem"><span>•</span> 🛒 <b>Shop</b> (Business)</div>
     </div>
-    <div class="card" onclick="openSection('shop.html')">
-      <h2>🛒 Shop (Iduka)</h2>
-      <p>Guhaha</p>
+
+    <h2 class="chooseTitle">Hitamo aho winjira</h2>
+
+    <div class="card" onclick="openSection('ikimina.html?role=manager')">
+      <h2>👑 Manager</h2>
+      <p>Ikimina Super Strong</p>
+    </div>
+    <div class="card" onclick="openSection('ikimina.html?role=accountant')">
+      <h2>🧮 Accountant</h2>
+      <p>Ikimina Super Strong</p>
+    </div>
+    <div class="card" onclick="openSection('shop.html?role=umukozi')">
+      <h2>🛒 Umukozi (Shop)</h2>
+      <p>Shop / Business</p>
     </div>
     <div class="card" onclick="openSection('member.html')">
       <h2>👤 Umunyamuryango</h2>
       <p>Member / Umwirondoro wanjye</p>
     </div>
+
     <button class="back" onclick="goHome()">Go back</button>
   </section>
 </div>
