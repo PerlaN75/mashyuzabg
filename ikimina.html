@@ -47,8 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <button class="writeOnly" onclick="show('record',this)">Record</button>
 <button onclick="show('savings',this)">Savings</button>
 <button onclick="show('ingoboka',this)">Ingoboka</button>
-<button onclick="location.href='index.html#choose'">Subira</button>
-<button onclick="logout()">Sohoka</button>
+<button onclick="logout()">Logout</button>
 </nav>
 <section id="members" class="active"><div class="card"><h3>Members</h3><div id="memberList"></div></div></section>
 <section id="record">
@@ -92,7 +91,7 @@ auth.onAuthStateChanged(async user=>{
   if(!['manager','accountant'].includes(myData.role)){alert('Iyi konti si Manager cyangwa Accountant');await auth.signOut();return;}
   if(chosenRole&&chosenRole!==myData.role){alert('Wahisemo '+(chosenRole==='manager'?'Manager':'Accountant')+', ariko iyi konti ni '+myData.role);await auth.signOut();return;}
   canWrite=myData.role==='accountant';
-  who.textContent=(myData.name||user.email)+' | '+(myData.role==='manager'?'Manager':'Accountant')+(canWrite?'':' | Read only');
+  who.textContent=myData.role==='manager'?'Manager':'Accountant';
   loginPage.classList.remove('active');app.classList.remove('hidden');
   document.querySelectorAll('.writeOnly').forEach(e=>e.style.display=canWrite?'':'none');
   if(!listening){listening=true;listen();}
