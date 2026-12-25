@@ -3,89 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop - MBG</title>
+<title>MBG - Umunyamuryango</title>
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="mbg.jpg">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
-header{background:#0b3d2e;color:#fff;padding:14px;text-align:center}
-header h2{margin:0;color:#f5c542}#who{font-size:13px;opacity:.9}
-nav{display:flex;gap:6px;padding:10px;flex-wrap:wrap;justify-content:center}
-nav button{padding:10px 14px;border:0;border-radius:8px;background:#ddd;cursor:pointer}
-nav button.active{background:#0b3d2e;color:#fff}
-section{display:none;max-width:800px;margin:auto;padding:12px}section.active{display:block}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
-input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button.save{width:100%;padding:13px;border:0;border-radius:8px;background:#0b3d2e;color:#f5c542;font-size:16px;font-weight:bold;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
-.total{font-size:18px;font-weight:bold;color:#0b3d2e}#msg{text-align:center;font-weight:bold;padding:8px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
+.logo{width:130px;height:130px;object-fit:cover;border-radius:24px;margin:28px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:30px;color:#f5c542;margin-bottom:24px}
+.hidden{display:none}
+input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;margin:8px 0;outline:none}
+.btn{width:100%;padding:17px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
+.btn:active{transform:scale(.98)}
+.link{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin-top:20px}
+.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:28px 0 10px;display:block;width:100%}
+.msg{margin-top:16px;font-size:15px;min-height:20px}
+.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{color:#555;margin:6px 0;font-size:17px}
+.card b{color:#0b3d2e}
 </style>
 </head>
 <body>
-<header><h2>🛒 Shop - MBG</h2><div id="who">Loading...</div></header>
-<div id="msg"></div>
-<nav>
-<button id="btnSell" class="active writeOnly" onclick="show('sell',this)">Gurisha</button>
-<button onclick="show('stock',this)">Stock</button>
-<button onclick="show('pay',this)">Kwishyura</button>
-<button id="btnSales" onclick="show('sales',this)">Sales</button>
-<button onclick="show('debts',this)">Ideni</button>
-<button onclick="location.href='index.html#choose'">Subira</button>
-<button onclick="logout()">Sohoka</button>
-</nav>
-<section id="sell" class="active"><div class="card"><h3>Gurisha</h3>
-<label>Member</label><select id="sMember"></select>
-<label>Item</label><select id="sItem" onchange="calc()"></select>
-<label>Quantity</label><input id="sQty" type="number" value="1" min="1" oninput="calc()">
-<label>Paid now (RWF)</label><input id="sPaid" type="number" value="0" min="0" oninput="calc()">
-<p class="total" id="sTotal">Total: 0 RWF | Balance: 0 RWF</p>
-<button class="save" onclick="sell()">Save Sale</button></div></section>
-<section id="stock"><div class="card writeOnly"><h3>Add / Update Item</h3>
-<label>Name</label><input id="mName" placeholder="Urugero: Isukari 1kg">
-<label>Price (RWF)</label><input id="mPrice" type="number" min="0">
-<label>Quantity in stock</label><input id="mQty" type="number" min="0">
-<button class="save" onclick="saveItem()">Save Item</button></div>
-<div class="card"><h3>Stock</h3><div id="stockList"></div></div></section>
-<section id="pay"><div class="card writeOnly"><h3>Member yishyuye ideni</h3>
-<label>Member</label><select id="pMember"></select>
-<label>Amount (RWF)</label><input id="pAmount" type="number" min="1">
-<button class="save" onclick="pay()">Save Payment</button></div>
-<div class="card"><h3>Payments</h3><div id="payList"></div></div></section>
-<section id="sales"><div class="card"><h3>Sales</h3><div id="salesList"></div></div></section>
-<section id="debts"><div class="card"><h3>Ideni rya buri member</h3><div id="debtList"></div></div></section>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",authDomain:"mashyuzabg.firebaseapp.com",projectId:"mashyuzabg",storageBucket:"mashyuzabg.firebasestorage.app",messagingSenderId:"525005407728",appId:"1:525005407728:web:aa480d3a3eab58020dc935",measurementId:"G-3BRD7C402M"};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-let me=null,myData=null,canWrite=false,members=[],items=[],sales=[],payments=[];
-function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');}
-function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeout(()=>e.textContent='',4000);}
-function logout(){auth.signOut().then(()=>location.href='index.html');}
-const fmt=n=>Number(n||0).toLocaleString()+' RWF';
-auth.onAuthStateChanged(async user=>{
-  if(!user){location.href='index.html';return;}
-  me=user;
-  const doc=await db.collection('users').doc(user.uid).get();
-  if(!doc.exists){alert('Nta profile');return;}
-  myData=doc.data();
-  if(!['umukozi','manager','accountant'].includes(myData.role)){alert('Uru rupapuro ni urwa Umukozi, Manager na Accountant gusa');location.href='index.html';return;}
-  canWrite=myData.role==='umukozi';
-  who.textContent=(myData.name||user.email)+' | '+myData.role+(canWrite?'':' | Read only');
-  if(!canWrite){document.querySelectorAll('.writeOnly').forEach(e=>e.style.display='none');show('sales',btnSales);msg('👀 Read only: ntushobora guhindura shop');}
-  listen();
-});
-function listen(){
-  db.collection('users').onSnapshot(s=>{members=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>(m.role||'member')==='member');const opts=members.map(m=>`<option value="${m.id}">${m.name||m.email}</option>`).join('');sMember.innerHTML=opts;pMember.innerHTML=opts;renderDebts();},e=>msg('❌ '+e.message));
-  db.collection('merchandise').orderBy('name').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));sItem.innerHTML=items.map(i=>`<option value="${i.id}">${i.name} - ${fmt(i.price)} (stock: ${i.qty})</option>`).join('');stockList.innerHTML='<table><tr><th>Item</th><th>Price</th><th>Stock</th></tr>'+items.map(i=>`<tr><td>${i.name}</td><td>${fmt(i.price)}</td><td>${i.qty}</td></tr>`).join('')+'</table>';calc();},e=>msg('❌ '+e.message));
-  db.collection('shopSales').orderBy('createdAt','desc').onSnapshot(s=>{sales=s.docs.map(d=>({id:d.id,...d.data()}));salesList.innerHTML='<table><tr><th>Member</th><th>Item</th><th>Total</th><th>Paid</th><th>Balance</th><th>By</th></tr>'+sales.map(x=>`<tr><td>${x.memberName}</td><td>${x.itemName} x${x.qty}</td><td>${fmt(x.total)}</td><td>${fmt(x.paid)}</td><td>${fmt(x.total-x.paid)}</td><td>${x.byName||''}</td></tr>`).join('')+'</table>';renderDebts();},e=>msg('❌ '+e.message));
-  db.collection('shopPayments').orderBy('createdAt','desc').onSnapshot(s=>{payments=s.docs.map(d=>({id:d.id,...d.data()}));payList.innerHTML='<table><tr><th>Member</th><th>Amount</th><th>By</th></tr>'+payments.map(x=>`<tr><td>${x.memberName}</td><td>${fmt(x.amount)}</td><td>${x.byName||''}</td></tr>`).join('')+'</table>';renderDebts();},e=>msg('❌ '+e.message));
+<div class="app">
+  <img src="mbg.jpg" alt="MBG Logo" class="logo">
+  <h1>Umunyamuryango</h1>
+
+  <section id="loginPage">
+    <input id="loginPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn" onclick="login()">Injira (Login)</button>
+    <p class="msg" id="loginMsg"></p>
+    <button class="link" onclick="showRegister()">Nta konti ufite? Iyandikishe (Register)</button>
+  </section>
+
+  <section id="registerPage" class="hidden">
+    <input id="regName" type="text" placeholder="Amazina yombi (Full Name)" autocomplete="name">
+    <input id="regPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
+    <input id="regPassword" type="password" placeholder="Password (nibura inyuguti 6)" autocomplete="new-password">
+    <input id="regPassword2" type="password" placeholder="Subiramo Password" autocomplete="new-password">
+    <button class="btn" onclick="register()">Iyandikishe (Register)</button>
+    <p class="msg" id="regMsg"></p>
+    <button class="link" onclick="showLogin()">Usanzwe ufite konti? Injira (Login)</button>
+  </section>
+
+  <section id="profilePage" class="hidden">
+    <div class="card">
+      <h2 id="profileName">-</h2>
+      <p><b>Phone:</b> <span id="profilePhone">-</span></p>
+    </div>
+    <button class="back" onclick="logout()">Logout</button>
+  </section>
+
+  <button class="back" onclick="history.back()">Go back</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD5EpCFOwVJ_DmmbZXPaxIwHswzhdk85TM",
+  authDomain: "mashyuzabg.firebaseapp.com",
+  projectId: "mashyuzabg",
+  storageBucket: "mashyuzabg.firebasestorage.app",
+  messagingSenderId: "525005407728",
+  appId: "1:525005407728:web:aa480d3a3eab58020dc935",
+  measurementId: "G-3BRD7C402M"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+function cleanPhone(phone){
+  let p = phone.replace(/[\s-]/g,'');
+  if(p.startsWith('+250')) p = '0' + p.slice(4);
+  if(p.startsWith('250')) p = '0' + p.slice(3);
+  return p;
 }
-function calc(){const i=items.find(x=>x.id===sItem.value);if(!i)return;const total=i.price*(+sQty.value||0),paid=+sPaid.value||0;sTotal.textContent=`Total: ${fmt(total)} | Balance: ${fmt(total-paid)}`;}
-async function saveItem(){if(!canWrite)return alert('Read only');const name=mName.value.trim(),price=+mPrice.value,qty=+mQty.value;if(!name||!(price>=0)||!(qty>=0))return alert('Uzuza neza');const old=items.find(i=>i.name.toLowerCase()===name.toLowerCase());if(old)await db.collection('merchandise').doc(old.id).update({name,price,qty});else await db.collection('merchandise').add({name,price,qty,createdAt:firebase.firestore.FieldValue.serverTimestamp()});mName.value=mPrice.value=mQty.value='';msg('✅ Item saved');}
-async function sell(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===sMember.value),i=items.find(x=>x.id===sItem.value),qty=+sQty.value,paid=+sPaid.value||0;if(!m||!i||qty<1)return alert('Hitamo member na item');if(qty>i.qty)return alert('Stock ntihagije. Hasigaye '+i.qty);const total=i.price*qty;if(paid>total)return alert('Paid irenze total');if(!confirm(`Gurisha ${i.name} x${qty} kuri ${m.name}?\nTotal: ${fmt(total)}\nPaid: ${fmt(paid)}\nBalance: ${fmt(total-paid)}\n\nIbi ntibizahindurwa.`))return;await db.collection('shopSales').add({memberId:m.id,memberName:m.name||m.email,itemId:i.id,itemName:i.name,price:i.price,qty,total,paid,balance:total-paid,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection('merchandise').doc(i.id).update({qty:i.qty-qty});sQty.value=1;sPaid.value=0;calc();msg('✅ Sale saved');}
-async function pay(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===pMember.value),amount=+pAmount.value;if(!m||amount<1)return alert('Hitamo member, shyiramo amount');if(!confirm(`${m.name} yishyuye ${fmt(amount)}?\nIbi ntibizahindurwa.`))return;await db.collection('shopPayments').add({memberId:m.id,memberName:m.name||m.email,amount,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});pAmount.value='';msg('✅ Payment saved');}
-function renderDebts(){const rows=members.map(m=>{const bought=sales.filter(s=>s.memberId===m.id).reduce((a,s)=>a+s.total,0);const paid=sales.filter(s=>s.memberId===m.id).reduce((a,s)=>a+s.paid,0)+payments.filter(p=>p.memberId===m.id).reduce((a,p)=>a+p.amount,0);return{name:m.name||m.email,bought,paid,debt:bought-paid};}).filter(r=>r.bought>0).sort((a,b)=>b.debt-a.debt);debtList.innerHTML='<table><tr><th>Member</th><th>Yaguze</th><th>Yishyuye</th><th>Ideni</th></tr>'+rows.map(r=>`<tr><td>${r.name}</td><td>${fmt(r.bought)}</td><td>${fmt(r.paid)}</td><td><b>${fmt(r.debt)}</b></td></tr>`).join('')+'</table>';}
+function phoneToEmail(phone){ return cleanPhone(phone) + '@mbg.app'; }
+function validPhone(phone){ return /^07\d{8}$/.test(cleanPhone(phone)); }
+
+window.showRegister = () => {
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('registerPage').classList.remove('hidden');
+};
+window.showLogin = () => {
+  document.getElementById('registerPage').classList.add('hidden');
+  document.getElementById('loginPage').classList.remove('hidden');
+};
+
+window.register = async () => {
+  const name = document.getElementById('regName').value.trim().replace(/\s+/g,' ');
+  const phone = cleanPhone(document.getElementById('regPhone').value);
+  const pass = document.getElementById('regPassword').value;
+  const pass2 = document.getElementById('regPassword2').value;
+  const msg = document.getElementById('regMsg');
+  if(name.length < 3){ msg.textContent = 'Andika amazina yombi.'; return; }
+  if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
+  if(pass.length < 6){ msg.textContent = 'Password igomba kuba nibura inyuguti 6.'; return; }
+  if(pass !== pass2){ msg.textContent = 'Password ntizihuye.'; return; }
+  msg.textContent = 'Tegereza...';
+  try{
+    const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), pass);
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      name: name, phone: phone, role: 'member', createdAt: serverTimestamp()
+    });
+    msg.textContent = 'Byakunze! Konti yawe yafunguwe.';
+  }catch(e){
+    msg.textContent = e.code === 'auth/email-already-in-use'
+      ? 'Iyi phone isanzwe ifite konti. Injira (Login).'
+      : 'Habaye ikibazo: ' + e.message;
+  }
+};
+
+window.login = async () => {
+  const phone = cleanPhone(document.getElementById('loginPhone').value);
+  const pass = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+  if(!validPhone(phone)){ msg.textContent = 'Phone siyo. Andika nka 078xxxxxxx'; return; }
+  if(!pass){ msg.textContent = 'Andika password.'; return; }
+  msg.textContent = 'Tegereza...';
+  try{
+    await signInWithEmailAndPassword(auth, phoneToEmail(phone), pass);
+    msg.textContent = '';
+  }catch(e){
+    msg.textContent = 'Phone cyangwa password siyo.';
+  }
+};
+
+window.logout = async () => {
+  localStorage.removeItem('mbg_name');
+  localStorage.removeItem('mbg_phone');
+  await signOut(auth);
+  window.location.href = 'index.html';
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if(!user){
+    document.getElementById('profilePage').classList.add('hidden');
+    document.getElementById('registerPage').classList.add('hidden');
+    document.getElementById('loginPage').classList.remove('hidden');
+    return;
+  }
+  const snap = await getDoc(doc(db, 'users', user.uid));
+  if(!snap.exists()){ await signOut(auth); return; }
+  const d = snap.data();
+
+  if(d.role === 'umukozi'){
+    await signOut(auth);
+    document.getElementById('loginMsg').textContent = 'Umukozi akoresha page y\'Ikimina gusa.';
+    return;
+  }
+
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('registerPage').classList.add('hidden');
+  document.getElementById('profilePage').classList.remove('hidden');
+  document.getElementById('profileName').textContent = d.name || '-';
+  document.getElementById('profilePhone').textContent = d.phone || '-';
+  localStorage.setItem('mbg_name', d.name || '');
+  localStorage.setItem('mbg_phone', d.phone || '');
+});
 </script>
 </body>
 </html>
