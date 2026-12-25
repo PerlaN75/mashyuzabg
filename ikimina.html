@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 </style>
 </head>
 <body>
-<header><h2>🧺 Ikimina Super Strong</h2><div id="who">Hitamo / Choose</div></header>
+<header><h2>🧺 Ikimina Super Strong</h2><div id="who">Hitamo aho winjira</div></header>
 <div id="msg"></div>
 <section id="loginPage" class="active">
 <div id="chooseRole" class="card">
@@ -80,11 +80,13 @@ function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeou
 const fmt=n=>Number(n||0).toLocaleString()+' RWF';
 svMonth.value=new Date().toISOString().slice(0,7);inMonth.value=new Date().toISOString().slice(0,7);
 function choose(role){chosenRole=role;sessionStorage.setItem('ikiminaRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=role==='manager'?'👑 Manager Login':'🧮 Accountant Login';username.value=role==='manager'?'Manager':'Accountant';password.value='';password.focus();}
-function backChoose(){loginForm.classList.add('hidden');chooseRole.classList.remove('hidden');}
+function backChoose(){location.href='index.html#choose';}
+const urlRole=new URLSearchParams(location.search).get('role');
+if(urlRole==='manager'||urlRole==='accountant')choose(urlRole);
 async function login(){const email=chosenRole==='manager'?'niyopiella75@gmail.com':'inezarose25@gmail.com';try{await auth.signInWithEmailAndPassword(email,password.value);}catch(e){alert('Password siyo / Login failed');}}
-function logout(){sessionStorage.removeItem('ikiminaRole');auth.signOut().then(()=>location.reload());}
+function logout(){sessionStorage.removeItem('ikiminaRole');auth.signOut().then(()=>location.href='index.html#choose');}
 auth.onAuthStateChanged(async user=>{
-  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='Hitamo / Choose';return;}
+  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='Hitamo aho winjira';return;}
   const doc=await db.collection('users').doc(user.uid).get();
   if(!doc.exists){alert('Nta profile muri users');await auth.signOut();return;}
   myData=doc.data();me=user;
