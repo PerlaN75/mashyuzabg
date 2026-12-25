@@ -10,6 +10,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
+body.chooseBg{background:radial-gradient(circle at 50% 115%,rgba(245,197,66,.55),transparent 55%),linear-gradient(180deg,#06231b 0%,#0b3d2e 45%,#14532d 75%,#7a5a12 130%)}
 .app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
 .logo{width:260px;height:260px;object-fit:cover;border-radius:28px;margin:48px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 h1{font-size:34px;letter-spacing:2px;color:#f5c542}
@@ -17,23 +18,29 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
 .btn{width:100%;padding:18px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:20px;font-weight:bold;cursor:pointer}
 .btn:active{transform:scale(.98)}
 .hidden{display:none}
-.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:20px 18px;margin:12px 0;text-align:left;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.card:active{transform:scale(.98)}
-.card h2{font-size:22px;margin-bottom:4px}
-.card p{color:#555}
-.top{margin:14px 0 4px}
-.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:24px 0 10px}
+.back{background:none;border:none;color:#fff;font-size:15px;cursor:pointer;margin:22px 0 10px;opacity:.9}
 .purpose{margin:36px 0 0}
 .purpose h3{color:#f5c542;font-family:Georgia,serif;font-size:19px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;transform:translateX(-45px)}
 .purpose-list{display:flex;flex-direction:column;gap:12px;align-items:center}
 .purpose-item{font-size:18px;font-weight:bold}
 .purpose-item span{font-size:22px;margin-right:10px}
 .footer{margin:38px 0 10px;font-size:13px;opacity:.75;letter-spacing:1px}
-.includes{background:rgba(255,255,255,.08);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:16px;margin:14px 0 24px;text-align:left}
-.includes .incTitle{color:#f5c542;font-weight:bold;text-align:center;margin-bottom:12px;font-size:16px}
-.includes .incItem{font-size:16px;margin:10px 0;line-height:1.4}
-.includes .incItem span{color:#f5c542;font-weight:bold}
-.chooseTitle{font-size:21px;margin:0 0 14px}
+
+/* Style 5 second page */
+.topName{font-size:14px;letter-spacing:4px;color:#f5c542;font-weight:bold;margin:16px 0 6px}
+.topTitle{font-size:27px;font-weight:bold;line-height:1.25;margin-bottom:20px}
+.twoBoxes{display:flex;gap:12px;margin-bottom:24px}
+.glassBox{flex:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:16px 10px;backdrop-filter:blur(8px)}
+.glassBox .ic{font-size:28px;display:block;margin-bottom:8px}
+.glassBox b{display:block;font-size:15px;line-height:1.3}
+.glassBox small{display:block;margin-top:5px;opacity:.85;font-size:12px;line-height:1.3}
+.chooseTitle{font-size:19px;margin:0 0 12px}
+.roleCard{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:10px 14px;margin:8px 0;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;backdrop-filter:blur(8px)}
+.roleCard:active{transform:scale(.98)}
+.roleIcon{width:38px;height:38px;border-radius:50%;background:#f5c542;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.roleText{flex:1}
+.roleText h2{font-size:17px}
+.roleText p{opacity:.8;font-size:12px;margin-top:1px}
 </style>
 </head>
 <body>
@@ -55,32 +62,39 @@ h1{font-size:34px;letter-spacing:2px;color:#f5c542}
   </section>
 
   <section id="choosePage" class="hidden">
-    <img src="mbg.jpg" alt="MBG Logo" class="logo" style="width:110px;height:110px;margin-top:20px">
-    <h1 class="top">MBG</h1>
+    <p class="topName">MBG</p>
+    <p class="topTitle">Mashyuza<br>Business Group</p>
 
-    <div class="includes">
-      <p class="incTitle">Mashyuza Business Group (MBG) includes:</p>
-      <div class="incItem"><span>•</span> 🧺 <b>Ikimina Super Strong</b><br>&nbsp;&nbsp;&nbsp;(Savings and Ingoboka)</div>
-      <div class="incItem"><span>•</span> 🛒 <b>Shop</b> (Business)</div>
+    <div class="twoBoxes">
+      <div class="glassBox">
+        <span class="ic">🧺</span>
+        <b>Ikimina<br>Super Strong</b>
+        <small>Savings and Ingoboka</small>
+      </div>
+      <div class="glassBox">
+        <span class="ic">🛒</span>
+        <b>Shop</b>
+        <small>Business</small>
+      </div>
     </div>
 
     <h2 class="chooseTitle">Hitamo aho winjira</h2>
 
-    <div class="card" onclick="openSection('ikimina.html?role=manager')">
-      <h2>👑 Manager</h2>
-      <p>Ikimina Super Strong</p>
+    <div class="roleCard" onclick="openSection('ikimina.html?role=manager')">
+      <div class="roleIcon">👑</div>
+      <div class="roleText"><h2>Manager</h2><p>Ikimina Super Strong</p></div>
     </div>
-    <div class="card" onclick="openSection('ikimina.html?role=accountant')">
-      <h2>🧮 Accountant</h2>
-      <p>Ikimina Super Strong</p>
+    <div class="roleCard" onclick="openSection('ikimina.html?role=accountant')">
+      <div class="roleIcon">🧮</div>
+      <div class="roleText"><h2>Accountant</h2><p>Ikimina Super Strong</p></div>
     </div>
-    <div class="card" onclick="openSection('shop.html?role=umukozi')">
-      <h2>🛒 Umukozi (Shop)</h2>
-      <p>Shop / Business</p>
+    <div class="roleCard" onclick="openSection('shop.html?role=umukozi')">
+      <div class="roleIcon">🛒</div>
+      <div class="roleText"><h2>Umukozi (Shop)</h2><p>Shop / Business</p></div>
     </div>
-    <div class="card" onclick="openSection('member.html')">
-      <h2>👤 Umunyamuryango</h2>
-      <p>Member / Umwirondoro wanjye</p>
+    <div class="roleCard" onclick="openSection('member.html')">
+      <div class="roleIcon">👤</div>
+      <div class="roleText"><h2>Umunyamuryango</h2><p>Member / Umwirondoro wanjye</p></div>
     </div>
 
     <button class="back" onclick="goHome()">Go back</button>
@@ -104,24 +118,26 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 window.MBG = { auth, db };
-console.log("Firebase connected:", firebaseConfig.projectId);
 </script>
 
 <script>
 function showChoose(){
   document.getElementById('homePage').classList.add('hidden');
   document.getElementById('choosePage').classList.remove('hidden');
+  document.body.classList.add('chooseBg');
 }
 function showHome(){
   document.getElementById('choosePage').classList.add('hidden');
   document.getElementById('homePage').classList.remove('hidden');
+  document.body.classList.remove('chooseBg');
 }
 function enterApp(){
   showChoose();
   history.pushState({page:'choose'}, '', '#choose');
 }
 function goHome(){
-  history.back();
+  showHome();
+  history.replaceState({page:'home'}, '', 'index.html');
 }
 function openSection(page){
   window.location.href = page;
