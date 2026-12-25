@@ -87,9 +87,11 @@ let chosenRole=sessionStorage.getItem('shopRole')||'';
 function show(id,btn){document.querySelectorAll('#app section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');}
 function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeout(()=>e.textContent='',4000);}
 function choose(role){chosenRole=role;sessionStorage.setItem('shopRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=NAMES[role]+' Login';username.value=NAMES[role];password.value='';password.focus();}
-function backChoose(){loginForm.classList.add('hidden');chooseRole.classList.remove('hidden');}
+function backChoose(){location.href='index.html#choose';}
+const urlRole=new URLSearchParams(location.search).get('role');
+if(urlRole==='umukozi'||urlRole==='manager'||urlRole==='accountant')choose(urlRole);
 async function login(){try{await auth.signInWithEmailAndPassword(EMAILS[chosenRole],password.value);}catch(e){alert('Password siyo / Login failed');}}
-function logout(){sessionStorage.removeItem('shopRole');auth.signOut().then(()=>location.reload());}
+function logout(){sessionStorage.removeItem('shopRole');auth.signOut().then(()=>location.href='index.html#choose');}
 const fmt=n=>Number(n||0).toLocaleString()+' RWF';
 auth.onAuthStateChanged(async user=>{
   if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='Hitamo aho winjira';return;}
