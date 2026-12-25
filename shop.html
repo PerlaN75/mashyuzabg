@@ -7,19 +7,16 @@
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
 header{background:#0b3d2e;color:#fff;padding:14px;text-align:center}
-header h2{margin:0;color:#f5c542} #who{font-size:13px;opacity:.9}
+header h2{margin:0;color:#f5c542}#who{font-size:13px;opacity:.9}
 nav{display:flex;gap:6px;padding:10px;flex-wrap:wrap;justify-content:center}
 nav button{padding:10px 14px;border:0;border-radius:8px;background:#ddd;cursor:pointer}
 nav button.active{background:#0b3d2e;color:#fff}
-section{display:none;max-width:800px;margin:auto;padding:12px}
-section.active{display:block}
+section{display:none;max-width:800px;margin:auto;padding:12px}section.active{display:block}
 .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
 input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 button.save{width:100%;padding:13px;border:0;border-radius:8px;background:#0b3d2e;color:#f5c542;font-size:16px;font-weight:bold;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
-.total{font-size:18px;font-weight:bold;color:#0b3d2e}
-#msg{text-align:center;font-weight:bold;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.total{font-size:18px;font-weight:bold;color:#0b3d2e}#msg{text-align:center;font-weight:bold;padding:8px}
 </style>
 </head>
 <body>
@@ -34,31 +31,23 @@ th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
 <button onclick="location.href='index.html#choose'">Subira</button>
 <button onclick="logout()">Sohoka</button>
 </nav>
-<section id="sell" class="active"><div class="card">
-<h3>Gurisha</h3>
+<section id="sell" class="active"><div class="card"><h3>Gurisha</h3>
 <label>Member</label><select id="sMember"></select>
 <label>Item</label><select id="sItem" onchange="calc()"></select>
 <label>Quantity</label><input id="sQty" type="number" value="1" min="1" oninput="calc()">
 <label>Paid now (RWF)</label><input id="sPaid" type="number" value="0" min="0" oninput="calc()">
 <p class="total" id="sTotal">Total: 0 RWF | Balance: 0 RWF</p>
-<button class="save" onclick="sell()">Save Sale</button>
-</div></section>
-<section id="stock">
-<div class="card writeOnly">
-<h3>Add / Update Item</h3>
+<button class="save" onclick="sell()">Save Sale</button></div></section>
+<section id="stock"><div class="card writeOnly"><h3>Add / Update Item</h3>
 <label>Name</label><input id="mName" placeholder="Urugero: Isukari 1kg">
 <label>Price (RWF)</label><input id="mPrice" type="number" min="0">
 <label>Quantity in stock</label><input id="mQty" type="number" min="0">
-<button class="save" onclick="saveItem()">Save Item</button>
-</div>
+<button class="save" onclick="saveItem()">Save Item</button></div>
 <div class="card"><h3>Stock</h3><div id="stockList"></div></div></section>
-<section id="pay">
-<div class="card writeOnly">
-<h3>Member yishyuye ideni</h3>
+<section id="pay"><div class="card writeOnly"><h3>Member yishyuye ideni</h3>
 <label>Member</label><select id="pMember"></select>
 <label>Amount (RWF)</label><input id="pAmount" type="number" min="1">
-<button class="save" onclick="pay()">Save Payment</button>
-</div>
+<button class="save" onclick="pay()">Save Payment</button></div>
 <div class="card"><h3>Payments</h3><div id="payList"></div></div></section>
 <section id="sales"><div class="card"><h3>Sales</h3><div id="salesList"></div></div></section>
 <section id="debts"><div class="card"><h3>Ideni rya buri member</h3><div id="debtList"></div></div></section>
@@ -80,30 +69,23 @@ auth.onAuthStateChanged(async user=>{
   const doc=await db.collection('users').doc(user.uid).get();
   if(!doc.exists){alert('Nta profile');return;}
   myData=doc.data();
-  if(!['umukozi','manager','accountant'].includes(myData.role)){
-    alert('Uru rupapuro ni urwa Umukozi, Manager na Accountant gusa');
-    location.href='index.html';return;
-  }
+  if(!['umukozi','manager','accountant'].includes(myData.role)){alert('Uru rupapuro ni urwa Umukozi, Manager na Accountant gusa');location.href='index.html';return;}
   canWrite=myData.role==='umukozi';
-  document.getElementById('who').textContent=(myData.name||user.email)+' | '+myData.role+(canWrite?'':' | Read only');
-  if(!canWrite){
-    document.querySelectorAll('.writeOnly').forEach(e=>e.style.display='none');
-    show('sales',document.getElementById('btnSales'));
-    msg('👀 Read only: ntushobora guhindura shop');
-  }
+  who.textContent=(myData.name||user.email)+' | '+myData.role+(canWrite?'':' | Read only');
+  if(!canWrite){document.querySelectorAll('.writeOnly').forEach(e=>e.style.display='none');show('sales',btnSales);msg('👀 Read only: ntushobora guhindura shop');}
   listen();
 });
 function listen(){
-  db.collection('users').onSnapshot(s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));const opts=members.map(m=>`<option value="${m.id}">${m.name||m.email}</option>`).join('');sMember.innerHTML=opts;pMember.innerHTML=opts;renderDebts();},e=>msg('❌ '+e.message));
+  db.collection('users').onSnapshot(s=>{members=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>(m.role||'member')==='member');const opts=members.map(m=>`<option value="${m.id}">${m.name||m.email}</option>`).join('');sMember.innerHTML=opts;pMember.innerHTML=opts;renderDebts();},e=>msg('❌ '+e.message));
   db.collection('merchandise').orderBy('name').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));sItem.innerHTML=items.map(i=>`<option value="${i.id}">${i.name} - ${fmt(i.price)} (stock: ${i.qty})</option>`).join('');stockList.innerHTML='<table><tr><th>Item</th><th>Price</th><th>Stock</th></tr>'+items.map(i=>`<tr><td>${i.name}</td><td>${fmt(i.price)}</td><td>${i.qty}</td></tr>`).join('')+'</table>';calc();},e=>msg('❌ '+e.message));
   db.collection('shopSales').orderBy('createdAt','desc').onSnapshot(s=>{sales=s.docs.map(d=>({id:d.id,...d.data()}));salesList.innerHTML='<table><tr><th>Member</th><th>Item</th><th>Total</th><th>Paid</th><th>Balance</th><th>By</th></tr>'+sales.map(x=>`<tr><td>${x.memberName}</td><td>${x.itemName} x${x.qty}</td><td>${fmt(x.total)}</td><td>${fmt(x.paid)}</td><td>${fmt(x.total-x.paid)}</td><td>${x.byName||''}</td></tr>`).join('')+'</table>';renderDebts();},e=>msg('❌ '+e.message));
   db.collection('shopPayments').orderBy('createdAt','desc').onSnapshot(s=>{payments=s.docs.map(d=>({id:d.id,...d.data()}));payList.innerHTML='<table><tr><th>Member</th><th>Amount</th><th>By</th></tr>'+payments.map(x=>`<tr><td>${x.memberName}</td><td>${fmt(x.amount)}</td><td>${x.byName||''}</td></tr>`).join('')+'</table>';renderDebts();},e=>msg('❌ '+e.message));
 }
 function calc(){const i=items.find(x=>x.id===sItem.value);if(!i)return;const total=i.price*(+sQty.value||0),paid=+sPaid.value||0;sTotal.textContent=`Total: ${fmt(total)} | Balance: ${fmt(total-paid)}`;}
 async function saveItem(){if(!canWrite)return alert('Read only');const name=mName.value.trim(),price=+mPrice.value,qty=+mQty.value;if(!name||!(price>=0)||!(qty>=0))return alert('Uzuza neza');const old=items.find(i=>i.name.toLowerCase()===name.toLowerCase());if(old)await db.collection('merchandise').doc(old.id).update({name,price,qty});else await db.collection('merchandise').add({name,price,qty,createdAt:firebase.firestore.FieldValue.serverTimestamp()});mName.value=mPrice.value=mQty.value='';msg('✅ Item saved');}
-async function sell(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===sMember.value);const i=items.find(x=>x.id===sItem.value);const qty=+sQty.value,paid=+sPaid.value||0;if(!m||!i||qty<1)return alert('Hitamo member na item');if(qty>i.qty)return alert('Stock ntihagije. Hasigaye '+i.qty);const total=i.price*qty;if(paid>total)return alert('Paid irenze total');if(!confirm(`Gurisha ${i.name} x${qty} kuri ${m.name}?\nTotal: ${fmt(total)}\nPaid: ${fmt(paid)}\nBalance: ${fmt(total-paid)}\n\nIbi ntibizahindurwa.`))return;await db.collection('shopSales').add({memberId:m.id,memberName:m.name||m.email,itemId:i.id,itemName:i.name,price:i.price,qty,total,paid,balance:total-paid,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection('merchandise').doc(i.id).update({qty:i.qty-qty});sQty.value=1;sPaid.value=0;calc();msg('✅ Sale saved');}
-async function pay(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===pMember.value);const amount=+pAmount.value;if(!m||amount<1)return alert('Hitamo member, shyiramo amount');if(!confirm(`${m.name} yishyuye ${fmt(amount)}?\nIbi ntibizahindurwa.`))return;await db.collection('shopPayments').add({memberId:m.id,memberName:m.name||m.email,amount,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});pAmount.value='';msg('✅ Payment saved');}
-function renderDebts(){if(!members.length)return;const rows=members.map(m=>{const bought=sales.filter(s=>s.memberId===m.id).reduce((a,s)=>a+s.total,0);const paid=sales.filter(s=>s.memberId===m.id).reduce((a,s)=>a+s.paid,0)+payments.filter(p=>p.memberId===m.id).reduce((a,p)=>a+p.amount,0);return{name:m.name||m.email,bought,paid,debt:bought-paid};}).filter(r=>r.bought>0).sort((a,b)=>b.debt-a.debt);debtList.innerHTML='<table><tr><th>Member</th><th>Yaguze</th><th>Yishyuye</th><th>Ideni</th></tr>'+rows.map(r=>`<tr><td>${r.name}</td><td>${fmt(r.bought)}</td><td>${fmt(r.paid)}</td><td><b>${fmt(r.debt)}</b></td></tr>`).join('')+'</table>';}
+async function sell(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===sMember.value),i=items.find(x=>x.id===sItem.value),qty=+sQty.value,paid=+sPaid.value||0;if(!m||!i||qty<1)return alert('Hitamo member na item');if(qty>i.qty)return alert('Stock ntihagije. Hasigaye '+i.qty);const total=i.price*qty;if(paid>total)return alert('Paid irenze total');if(!confirm(`Gurisha ${i.name} x${qty} kuri ${m.name}?\nTotal: ${fmt(total)}\nPaid: ${fmt(paid)}\nBalance: ${fmt(total-paid)}\n\nIbi ntibizahindurwa.`))return;await db.collection('shopSales').add({memberId:m.id,memberName:m.name||m.email,itemId:i.id,itemName:i.name,price:i.price,qty,total,paid,balance:total-paid,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection('merchandise').doc(i.id).update({qty:i.qty-qty});sQty.value=1;sPaid.value=0;calc();msg('✅ Sale saved');}
+async function pay(){if(!canWrite)return alert('Read only');const m=members.find(x=>x.id===pMember.value),amount=+pAmount.value;if(!m||amount<1)return alert('Hitamo member, shyiramo amount');if(!confirm(`${m.name} yishyuye ${fmt(amount)}?\nIbi ntibizahindurwa.`))return;await db.collection('shopPayments').add({memberId:m.id,memberName:m.name||m.email,amount,byId:me.uid,byName:myData.name||me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});pAmount.value='';msg('✅ Payment saved');}
+function renderDebts(){const rows=members.map(m=>{const bought=sales.filter(s=>s.memberId===m.id).reduce((a,s)=>a+s.total,0);const paid=sales.filter(s=>s.memberId===m.id).reduce((a,s)=>a+s.paid,0)+payments.filter(p=>p.memberId===m.id).reduce((a,p)=>a+p.amount,0);return{name:m.name||m.email,bought,paid,debt:bought-paid};}).filter(r=>r.bought>0).sort((a,b)=>b.debt-a.debt);debtList.innerHTML='<table><tr><th>Member</th><th>Yaguze</th><th>Yishyuye</th><th>Ideni</th></tr>'+rows.map(r=>`<tr><td>${r.name}</td><td>${fmt(r.bought)}</td><td>${fmt(r.paid)}</td><td><b>${fmt(r.debt)}</b></td></tr>`).join('')+'</table>';}
 </script>
 </body>
 </html>
