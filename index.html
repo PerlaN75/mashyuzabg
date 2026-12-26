@@ -7,38 +7,72 @@
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mbg.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700&family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
 body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:430px;padding:44px 28px;text-align:center}
-.mbg{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:700;letter-spacing:12px;line-height:1}
-.mbg .m{color:#faf8f2}
-.mbg .bg{color:#d4af37}
-.leaves{font-size:18px;margin-left:-8px;vertical-align:top}
-.swoosh{width:180px;height:12px;margin:2px auto 12px;border-bottom:2px solid #d4af37;border-radius:50%}
-.mashyuza{font-family:'Cinzel',serif;font-size:28px;font-weight:700;letter-spacing:3px;color:#faf8f2}
+.app{width:100%;max-width:430px;padding:30px 28px;text-align:center}
+.carousel{position:relative;height:205px;margin-bottom:22px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;justify-content:center;padding:0 6px;pointer-events:none}
+.slide.active{opacity:1;pointer-events:auto}
+.slide h2{font-family:'Playfair Display',serif;font-size:25px;color:#d4af37;margin-bottom:8px}
+.slide h3{font-family:'Cinzel',serif;font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.slide p{font-size:15px;line-height:1.55;color:#e6f0ea}
+.slide .left{text-align:left;max-width:320px;margin:0 auto;width:100%}
+.slide .sub{margin-left:28px;color:#cfe3d8}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4b6357;cursor:pointer}
+.dot.active{background:#d4af37;width:22px;border-radius:4px}
+.mashyuza{font-family:'Cinzel',serif;font-size:28px;font-weight:700;letter-spacing:3px;color:#faf8f2;margin-top:22px}
 .business{font-family:'Cinzel',serif;font-size:15px;font-weight:600;letter-spacing:3px;color:#d4af37;margin-top:7px}
-.card{background:#dff3e4;color:#0b3d2e;border-radius:22px;padding:20px 26px;margin:30px auto 34px;max-width:320px;text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.cardTitle{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:#0b3d2e}
+.business small{font-size:11px;letter-spacing:1px}
+.card{background:#dff3e4;color:#0b3d2e;border-radius:22px;padding:20px 26px;margin:26px auto 30px;max-width:320px;text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.cardTitle{font-family:'Playfair Display',serif;font-size:21px;font-weight:900}
 .cardTitle span{color:#c9a227}
 .cardSub{font-size:16px;color:#4b6357;margin:5px 0 5px 26px}
-.cardTitle2{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:#0b3d2e;margin-top:14px}
+.cardTitle2{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;margin-top:14px}
 .cardTitle2 span{color:#c9a227}
 .roles{text-align:left;max-width:300px;margin:0 auto}
-.role{display:flex;align-items:center;gap:16px;padding:13px 4px;cursor:pointer;font-size:19px;color:#faf8f2}
+.role{display:flex;align-items:center;gap:16px;padding:13px 4px;cursor:pointer;font-size:19px}
 .role:active{opacity:.55}
 .roleIcon{font-size:24px;width:34px;text-align:center}
-.footer{margin-top:46px;font-size:13px;color:#9db8ab;letter-spacing:1px}
+.footer{margin-top:42px;font-size:13px;color:#9db8ab;letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <div class="mbg"><span class="m">M</span><span class="bg">BG</span><span class="leaves">🌿</span></div>
-  <div class="swoosh"></div>
+  <div class="carousel" id="carousel">
+    <div class="slide active">
+      <h2>MBG</h2>
+      <h3>Mashyuza Business Group</h3>
+      <p>Ihuza abakozi bakorera Uruganda rwa CIMERWA Plc ruherereye mu murenge wa Muganza, Akarere ka Rusizi, Intara y'Iburengerazuba</p>
+    </div>
+    <div class="slide">
+      <h2>Purpose (Intego)</h2>
+      <div class="left">
+        <p>MBG ifitemo</p>
+        <p><b>1. Ikimina Super Strong</b></p>
+        <p class="sub">Savings (Kwizigamira)</p>
+        <p class="sub">Ingoboka</p>
+      </div>
+    </div>
+    <div class="slide">
+      <h2>Purpose (Intego)</h2>
+      <div class="left">
+        <p><b>2. Shop (Business)</b></p>
+        <p>Abanyamuryango barahaha bakanagurisha ku bandi bo hanze.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dots">
+    <span class="dot active" onclick="goSlide(0)"></span>
+    <span class="dot" onclick="goSlide(1)"></span>
+    <span class="dot" onclick="goSlide(2)"></span>
+  </div>
+
   <div class="mashyuza">MASHYUZA</div>
-  <div class="business">BUSINESS GROUP</div>
+  <div class="business">BUSINESS GROUP <small>(MBG)</small></div>
 
   <div class="card">
     <div class="cardTitle">🧺 Ikimina <span>Super Strong</span></div>
@@ -49,18 +83,10 @@ body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-cont
   </div>
 
   <div class="roles">
-    <div class="role" onclick="openSection('ikimina.html?role=manager')">
-      <span class="roleIcon">💼</span> Manager
-    </div>
-    <div class="role" onclick="openSection('ikimina.html?role=accountant')">
-      <span class="roleIcon">🧮</span> Accountant
-    </div>
-    <div class="role" onclick="openSection('shop.html?role=umukozi')">
-      <span class="roleIcon">🏪</span> Umukozi
-    </div>
-    <div class="role" onclick="openSection('member.html')">
-      <span class="roleIcon">👨‍👩‍👧‍👦</span> Umunyamuryango
-    </div>
+    <div class="role" onclick="openSection('ikimina.html?role=manager')"><span class="roleIcon">💼</span> Manager</div>
+    <div class="role" onclick="openSection('ikimina.html?role=accountant')"><span class="roleIcon">🧮</span> Accountant</div>
+    <div class="role" onclick="openSection('shop.html?role=umukozi')"><span class="roleIcon">🏪</span> Umukozi</div>
+    <div class="role" onclick="openSection('member.html')"><span class="roleIcon">👨‍👩‍👧‍👦</span> Umunyamuryango</div>
   </div>
 
   <p class="footer">©2027 &nbsp; Kigali - Rwanda</p>
@@ -85,6 +111,20 @@ window.MBG = { auth: getAuth(app), db: getFirestore(app) };
 
 <script>
 function openSection(page){ window.location.href = page; }
+let cur = 0, timer;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+function goSlide(n){
+  cur = n;
+  slides.forEach((s,i)=>s.classList.toggle('active', i===cur));
+  dots.forEach((d,i)=>d.classList.toggle('active', i===cur));
+  restart();
+}
+function restart(){
+  clearInterval(timer);
+  timer = setInterval(()=>goSlide((cur+1)%slides.length), 7000);
+}
+restart();
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
