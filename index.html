@@ -25,13 +25,13 @@ body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-cont
 .role{display:flex;align-items:center;gap:16px;padding:6px 4px;cursor:pointer;font-size:19px}
 .role:active{opacity:.55}
 .roleIcon{font-size:24px;width:34px;text-align:center}
-.carousel{overflow:hidden;margin:28px 0 0}
+.line{border:none;border-top:1px solid #d4af37;opacity:.6;margin:22px 0 14px}
+.line2{margin:14px 0 0}
+.carousel{overflow:hidden;margin:0}
 .track{display:flex;transition:transform .8s ease}
 .slide{min-width:100%;padding:6px 4px;text-align:left}
-.slide1{color:#f97316}
+.slide1{color:#facc15}
 .slide2{color:#c4b5fd}
-.slide3{color:#facc15}
-.slide h2{font-family:'Playfair Display',serif;font-size:19px;text-align:left;margin-bottom:5px}
 .slide h3{font-family:'Cinzel',serif;font-size:15px;letter-spacing:1px;text-align:left;margin-bottom:5px}
 .slide p{font-size:13px;line-height:1.45;text-align:left;color:#e6f0ea}
 .slide .sub{margin-left:22px}
@@ -59,26 +59,22 @@ body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-cont
     <div class="role" onclick="openSection('member.html')"><span class="roleIcon">👨‍👩‍👧‍👦</span> Umunyamuryango</div>
   </div>
 
+  <hr class="line">
   <div class="carousel">
     <div class="track" id="track">
       <div class="slide slide1">
         <h3>Mashyuza Business Group</h3>
-        <p>Ihuza abakozi bakorera Uruganda rwa CIMERWA Plc ruherereye mu murenge wa Muganza, Akarere ka Rusizi, Intara y'Iburengerazuba</p>
+        <p class="sub">• Savings</p>
+        <p class="sub">• Ingoboka</p>
       </div>
       <div class="slide slide2">
-        <h2>Purpose (Intego)</h2>
-        <p>MBG ifitemo</p>
-        <p><b>1. Ikimina Super Strong</b></p>
-        <p class="sub">Savings (Kwizigamira)</p>
-        <p class="sub">Ingoboka</p>
-      </div>
-      <div class="slide slide3">
-        <h2>Purpose (Intego)</h2>
-        <p><b>2. Shop (Business)</b></p>
-        <p>Abanyamuryango barahaha bakanagurisha ku bandi bo hanze.</p>
+        <h3>Mashyuza Business Group</h3>
+        <p class="sub">• Shop</p>
+        <p class="sub">• Business</p>
       </div>
     </div>
   </div>
+  <hr class="line line2">
 
   <p class="footer">©2027 &nbsp; Kigali - Rwanda</p>
 </div>
