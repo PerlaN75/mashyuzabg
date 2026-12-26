@@ -7,44 +7,52 @@
 <meta name="theme-color" content="#faf8f2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mbg.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#faf8f2;color:#0b3d2e;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:430px;padding:22px 26px}
-.logo{display:block;width:100%;max-width:370px;margin:0 auto 8px}
-h1{font-family:'Playfair Display',serif;font-size:31px;font-weight:500;margin:18px 0 10px}
-.line{width:52px;height:3px;background:#c9a227;border-radius:2px;margin-bottom:12px}
-.role{display:flex;align-items:center;gap:18px;padding:17px 2px;border-bottom:1px solid #e3ded2;cursor:pointer}
+.app{width:100%;max-width:430px;padding:42px 30px;text-align:center}
+.mbg{font-size:64px;font-weight:900;font-style:italic;letter-spacing:2px;line-height:1}
+.mbg .m{color:#0b3d2e}
+.mbg .bg{color:#c9a227}
+.leaves{font-size:20px;margin-left:-18px;vertical-align:top}
+.swoosh{width:190px;height:14px;margin:2px auto 14px;border-bottom:4px solid #c9a227;border-radius:50%}
+.mashyuza{font-size:27px;font-weight:800;letter-spacing:7px;color:#0b3d2e}
+.business{font-size:15px;font-weight:700;letter-spacing:6px;color:#0b3d2e;margin-top:7px}
+.tagline{margin:26px 0 36px;font-size:16px;color:#6b7280;letter-spacing:1px}
+.tagline b{color:#c9a227}
+.roles{text-align:left;max-width:300px;margin:0 auto}
+.role{display:flex;align-items:center;gap:16px;padding:13px 4px;cursor:pointer;font-size:18px;color:#173f33}
 .role:active{opacity:.55}
-.num{color:#c9a227;font-size:14px;font-weight:bold;letter-spacing:1px;width:28px}
-.role h2{flex:1;font-size:17px;font-weight:500;color:#173f33}
-.arrow{font-size:20px;color:#173f33}
-.footer{margin:34px 0 8px;text-align:center;font-size:12px;color:#8a8578;letter-spacing:1px}
+.roleIcon{font-size:23px;width:34px;text-align:center}
+.footer{margin-top:48px;font-size:13px;color:#8a8578;letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <img class="logo" src="mbg-top.jpg" alt="MBG Mashyuza Business Group">
+  <div class="mbg"><span class="m">M</span><span class="bg">BG</span><span class="leaves">🌿</span></div>
+  <div class="swoosh"></div>
+  <div class="mashyuza">MASHYUZA</div>
+  <div class="business">BUSINESS GROUP</div>
 
-  <h1>Hitamo aho winjira</h1>
-  <div class="line"></div>
+  <p class="tagline">Savings <b>-</b> Ingoboka <b>-</b> Business</p>
 
-  <div class="role" onclick="openSection('ikimina.html?role=manager')">
-    <span class="num">01</span><h2>Manager</h2><span class="arrow">→</span>
-  </div>
-  <div class="role" onclick="openSection('ikimina.html?role=accountant')">
-    <span class="num">02</span><h2>Accountant</h2><span class="arrow">→</span>
-  </div>
-  <div class="role" onclick="openSection('shop.html?role=umukozi')">
-    <span class="num">03</span><h2>Umukozi (Shop)</h2><span class="arrow">→</span>
-  </div>
-  <div class="role" onclick="openSection('member.html')">
-    <span class="num">04</span><h2>Umunyamuryango</h2><span class="arrow">→</span>
+  <div class="roles">
+    <div class="role" onclick="openSection('ikimina.html?role=manager')">
+      <span class="roleIcon">💼</span> Manager
+    </div>
+    <div class="role" onclick="openSection('ikimina.html?role=accountant')">
+      <span class="roleIcon">🧮</span> Accountant
+    </div>
+    <div class="role" onclick="openSection('shop.html?role=umukozi')">
+      <span class="roleIcon">🏪</span> Umukozi
+    </div>
+    <div class="role" onclick="openSection('member.html')">
+      <span class="roleIcon">👨‍👩‍👧‍👦</span> Umunyamuryango
+    </div>
   </div>
 
-  <p class="footer">© 2027 &nbsp; Kigali - Rwanda</p>
+  <p class="footer">©2027 &nbsp; Kigali - Rwanda</p>
 </div>
 
 <script type="module">
