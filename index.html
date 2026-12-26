@@ -7,24 +7,29 @@
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mbg.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
 body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:430px;padding:52px 30px;text-align:center}
-.mbg{font-size:72px;font-weight:900;font-style:italic;letter-spacing:2px;line-height:1}
+.app{width:100%;max-width:430px;padding:44px 28px;text-align:center}
+.mbg{font-family:'Playfair Display',serif;font-size:82px;font-weight:900;letter-spacing:4px;line-height:1}
 .mbg .m{color:#faf8f2}
 .mbg .bg{color:#d4af37}
-.leaves{font-size:22px;margin-left:-20px;vertical-align:top}
-.swoosh{width:210px;height:14px;margin:2px auto 16px;border-bottom:4px solid #d4af37;border-radius:50%}
-.mashyuza{font-size:28px;font-weight:800;letter-spacing:8px;color:#faf8f2}
-.business{font-size:15px;font-weight:700;letter-spacing:7px;color:#d4af37;margin-top:8px}
-.tagline{margin:30px 0 42px;font-size:16px;color:#cfe3d8;letter-spacing:1px}
-.tagline b{color:#d4af37}
+.leaves{font-size:22px;margin-left:-16px;vertical-align:top}
+.swoosh{width:220px;height:14px;margin:4px auto 14px;border-bottom:3px solid #d4af37;border-radius:50%}
+.mashyuza{font-family:'Cinzel',serif;font-size:30px;font-weight:700;letter-spacing:9px;color:#faf8f2}
+.business{font-family:'Cinzel',serif;font-size:15px;font-weight:600;letter-spacing:8px;color:#d4af37;margin-top:8px}
+.card{background:#faf8f2;color:#0b3d2e;border-radius:22px;padding:20px 26px;margin:30px auto 34px;max-width:320px;text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.cardTitle{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:#0b3d2e}
+.cardTitle span{color:#c9a227}
+.cardSub{font-size:16px;color:#4b6357;margin:5px 0 5px 26px}
+.cardTitle2{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:#0b3d2e;margin-top:14px}
+.cardTitle2 span{color:#c9a227}
 .roles{text-align:left;max-width:300px;margin:0 auto}
-.role{display:flex;align-items:center;gap:16px;padding:14px 4px;cursor:pointer;font-size:19px;color:#faf8f2}
+.role{display:flex;align-items:center;gap:16px;padding:13px 4px;cursor:pointer;font-size:19px;color:#faf8f2}
 .role:active{opacity:.55}
 .roleIcon{font-size:24px;width:34px;text-align:center}
-.footer{margin-top:56px;font-size:13px;color:#9db8ab;letter-spacing:1px}
+.footer{margin-top:46px;font-size:13px;color:#9db8ab;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -35,7 +40,13 @@ body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-cont
   <div class="mashyuza">MASHYUZA</div>
   <div class="business">BUSINESS GROUP</div>
 
-  <p class="tagline">Savings <b>-</b> Ingoboka <b>-</b> Business</p>
+  <div class="card">
+    <div class="cardTitle">🧺 Ikimina <span>Super Strong</span></div>
+    <div class="cardSub">Savings</div>
+    <div class="cardSub">Ingoboka</div>
+    <div class="cardTitle2">🛒 <span>Business</span></div>
+    <div class="cardSub">Shop</div>
+  </div>
 
   <div class="roles">
     <div class="role" onclick="openSection('ikimina.html?role=manager')">
