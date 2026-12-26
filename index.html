@@ -69,8 +69,7 @@ body{background:#0b3d2e;color:#faf8f2;min-height:100vh;display:flex;justify-cont
       </div>
       <div class="slide slide2">
         <h3>Mashyuza Business Group</h3>
-        <p class="sub">• Shop</p>
-        <p class="sub">• Business</p>
+        <p class="sub">• Shop (Business)</p>
       </div>
     </div>
   </div>
@@ -99,18 +98,22 @@ window.MBG = { auth: getAuth(app), db: getFirestore(app) };
 <script>
 function openSection(page){ window.location.href = page; }
 let cur = 0, timer;
-const slides = document.querySelectorAll('.slide');
 const track = document.getElementById('track');
-function goSlide(n){
-  cur = n;
+track.appendChild(track.children[0].cloneNode(true));
+const total = track.children.length;
+function nextSlide(){
+  cur++;
+  track.style.transition = 'transform .8s ease';
   track.style.transform = `translateX(-${cur*100}%)`;
-  restart();
+  if(cur === total - 1){
+    setTimeout(()=>{
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0)';
+      cur = 0;
+    }, 820);
+  }
 }
-function restart(){
-  clearInterval(timer);
-  timer = setInterval(()=>goSlide((cur+1)%slides.length), 7000);
-}
-restart();
+timer = setInterval(nextSlide, 7000);
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
