@@ -4,65 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MBG - Mashyuza Business Group</title>
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#faf8f2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mbg.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{color:#fff;min-height:100vh;display:flex;justify-content:center;background:radial-gradient(ellipse 90% 35% at 50% 108%,rgba(245,197,66,.75),transparent 60%),radial-gradient(ellipse 70% 25% at 85% 62%,rgba(245,197,66,.28),transparent 60%),radial-gradient(ellipse 70% 25% at 10% 38%,rgba(20,184,166,.25),transparent 60%),linear-gradient(180deg,#041f18 0%,#0b3d2e 45%,#06231b 100%)}
-.app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
-
-/* Header: top part of logo designed */
-.header{border:2px solid rgba(245,197,66,.75);border-bottom:none;border-radius:190px 190px 0 0;padding:34px 10px 18px;margin:10px 6px 22px;position:relative}
-.mbg{font-size:76px;font-weight:900;font-style:italic;letter-spacing:2px;line-height:1;position:relative;display:inline-block}
-.mbg .m{background:linear-gradient(180deg,#fff,#cbd5e1 55%,#64748b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mbg .bg{background:linear-gradient(180deg,#ffe58a,#f5c542 55%,#b97e0e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.leaves{position:absolute;top:-18px;right:-8px;font-size:22px;font-style:normal}
-.swoosh{width:210px;height:22px;border-bottom:5px solid #f5c542;border-radius:50%;margin:-8px auto 12px;transform:rotate(-3deg)}
-.mashyuza{font-size:24px;letter-spacing:7px;font-weight:bold}
-.biz{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px;color:#f5c542;font-size:13px;letter-spacing:5px}
-.biz:before,.biz:after{content:"";height:1px;width:52px;background:#f5c542}
-
-/* Savings card */
-.keysCard{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(245,197,66,.45);border-radius:18px;padding:16px 10px;margin:0 6px 16px;font-size:17px;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.keysCard span{color:#f5c542}
-
-/* White roles card */
-.rolesCard{background:#fff;color:#0b3d2e;border-radius:18px;margin:0 6px;padding:6px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:left}
-.role{display:flex;align-items:center;gap:12px;padding:10px 2px;cursor:pointer;border-bottom:1px solid #e5e7eb}
-.role:last-child{border-bottom:none}
-.role:active{opacity:.6}
-.roleIcon{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#f5c542 65%,#d99a16);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.role h2{font-size:16px;font-weight:600}
-
-.footer{margin:30px 0 10px;font-size:13px;opacity:.85;letter-spacing:1px}
+body{background:#faf8f2;color:#0b3d2e;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;padding:22px 26px}
+.logo{display:block;width:100%;max-width:370px;margin:0 auto 8px}
+h1{font-family:'Playfair Display',serif;font-size:31px;font-weight:500;margin:18px 0 10px}
+.line{width:52px;height:3px;background:#c9a227;border-radius:2px;margin-bottom:12px}
+.role{display:flex;align-items:center;gap:18px;padding:17px 2px;border-bottom:1px solid #e3ded2;cursor:pointer}
+.role:active{opacity:.55}
+.num{color:#c9a227;font-size:14px;font-weight:bold;letter-spacing:1px;width:28px}
+.role h2{flex:1;font-size:17px;font-weight:500;color:#173f33}
+.arrow{font-size:20px;color:#173f33}
+.footer{margin:34px 0 8px;text-align:center;font-size:12px;color:#8a8578;letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <div class="header">
-    <div class="mbg"><span class="m">M</span><span class="bg">BG</span><span class="leaves">🍃</span></div>
-    <div class="swoosh"></div>
-    <div class="mashyuza">MASHYUZA</div>
-    <div class="biz">BUSINESS GROUP</div>
+  <img class="logo" src="mbg-top.jpg" alt="MBG Mashyuza Business Group">
+
+  <h1>Hitamo aho winjira</h1>
+  <div class="line"></div>
+
+  <div class="role" onclick="openSection('ikimina.html?role=manager')">
+    <span class="num">01</span><h2>Manager</h2><span class="arrow">→</span>
   </div>
-
-  <div class="keysCard">Savings <span>-</span> Ingoboka <span>-</span> Shop</div>
-
-  <div class="rolesCard">
-    <div class="role" onclick="openSection('ikimina.html?role=manager')">
-      <div class="roleIcon">💼</div><h2>Manager</h2>
-    </div>
-    <div class="role" onclick="openSection('ikimina.html?role=accountant')">
-      <div class="roleIcon">🧮</div><h2>Accountant</h2>
-    </div>
-    <div class="role" onclick="openSection('shop.html?role=umukozi')">
-      <div class="roleIcon">🏪</div><h2>Umukozi (Shop)</h2>
-    </div>
-    <div class="role" onclick="openSection('member.html')">
-      <div class="roleIcon">👨‍👩‍👧‍👦</div><h2>Umunyamuryango</h2>
-    </div>
+  <div class="role" onclick="openSection('ikimina.html?role=accountant')">
+    <span class="num">02</span><h2>Accountant</h2><span class="arrow">→</span>
+  </div>
+  <div class="role" onclick="openSection('shop.html?role=umukozi')">
+    <span class="num">03</span><h2>Umukozi (Shop)</h2><span class="arrow">→</span>
+  </div>
+  <div class="role" onclick="openSection('member.html')">
+    <span class="num">04</span><h2>Umunyamuryango</h2><span class="arrow">→</span>
   </div>
 
   <p class="footer">© 2027 &nbsp; Kigali - Rwanda</p>
@@ -82,15 +61,11 @@ const firebaseConfig = {
   measurementId: "G-3BRD7C402M"
 };
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-window.MBG = { auth, db };
+window.MBG = { auth: getAuth(app), db: getFirestore(app) };
 </script>
 
 <script>
-function openSection(page){
-  window.location.href = page;
-}
+function openSection(page){ window.location.href = page; }
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
