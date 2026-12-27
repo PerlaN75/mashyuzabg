@@ -8,57 +8,67 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mbg.jpg">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0b3d2e;color:#fff;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:430px;padding:24px 20px;text-align:center}
-.logo{width:130px;height:130px;object-fit:cover;border-radius:24px;margin:28px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-h1{font-size:30px;color:#f5c542;margin-bottom:24px}
-.hidden{display:none}
-input{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;margin:8px 0;outline:none}
-.btn{width:100%;padding:17px;border:none;border-radius:16px;background:#f5c542;color:#0b3d2e;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
-.btn:active{transform:scale(.98)}
-.link{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin-top:20px}
-.back{background:none;border:none;color:#f5c542;font-size:16px;cursor:pointer;margin:28px 0 10px;display:block;width:100%}
-.msg{margin-top:16px;font-size:15px;min-height:20px}
-.card{background:#fff;color:#0b3d2e;border-radius:20px;padding:22px 18px;margin:16px 0;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.card h2{font-size:22px;margin-bottom:8px}
-.card p{color:#555;margin:6px 0;font-size:17px}
-.card b{color:#0b3d2e}
+*{-webkit-tap-highlight-color:transparent}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#0b3d2e;color:#fff;padding:14px;text-align:center}
+header h2{margin:0;color:#f5c542}
+section{max-width:800px;margin:auto;padding:12px}
+.hidden{display:none!important}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002;text-align:left}
+.card h3{margin-top:0}
+.card p{color:#555;margin:6px 0}
+.card b{color:#222}
+label{display:block}
+input{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+.btn{width:100%;padding:13px;border:0;border-radius:8px;background:#0b3d2e;color:#f5c542;font-size:16px;font-weight:bold;cursor:pointer}
+.btn:active{opacity:.8}
+.link,.back{width:100%;padding:13px;border:0;border-radius:8px;background:#ddd;color:#222;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+.msg{margin-top:12px;font-size:15px;min-height:20px;text-align:center;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="app">
-  <img src="mbg.jpg" alt="MBG Logo" class="logo">
-  <h1>Umunyamuryango</h1>
+<header><h2>👨‍👩‍👧‍👦 Umunyamuryango</h2></header>
 
-  <section id="loginPage">
-    <input id="loginPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
-    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-    <button class="btn" onclick="login()">Injira (Login)</button>
-    <p class="msg" id="loginMsg"></p>
-    <button class="link" onclick="showRegister()">Nta konti ufite? Iyandikishe (Register)</button>
-  </section>
-
-  <section id="registerPage" class="hidden">
-    <input id="regName" type="text" placeholder="Amazina yombi (Full Name)" autocomplete="name">
-    <input id="regPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
-    <input id="regPassword" type="password" placeholder="Password (nibura inyuguti 6)" autocomplete="new-password">
-    <input id="regPassword2" type="password" placeholder="Subiramo Password" autocomplete="new-password">
-    <button class="btn" onclick="register()">Iyandikishe (Register)</button>
-    <p class="msg" id="regMsg"></p>
-    <button class="link" onclick="showLogin()">Usanzwe ufite konti? Injira (Login)</button>
-  </section>
-
-  <section id="profilePage" class="hidden">
-    <div class="card">
-      <h2 id="profileName">-</h2>
-      <p><b>Phone:</b> <span id="profilePhone">-</span></p>
-    </div>
-    <button class="back" onclick="logout()">Logout</button>
-  </section>
-
-  <button class="back" onclick="history.back()">Go back</button>
+<section id="loginPage">
+<div class="card">
+<h3>👨‍👩‍👧‍👦 Umunyamuryango Login</h3>
+<label>Phone</label>
+<input id="loginPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" onclick="login()">Injira / Login</button>
+<p class="msg" id="loginMsg"></p>
+<button class="link" onclick="showRegister()">Nta konti ufite? Iyandikishe (Register)</button>
+<button class="back" onclick="history.back()">Go back</button>
 </div>
+</section>
+
+<section id="registerPage" class="hidden">
+<div class="card">
+<h3>👨‍👩‍👧‍👦 Umunyamuryango Register</h3>
+<label>Amazina yombi (Full Name)</label>
+<input id="regName" type="text" placeholder="Amazina yombi (Full Name)" autocomplete="name">
+<label>Phone</label>
+<input id="regPhone" type="tel" placeholder="Phone (07xxxxxxxx)" autocomplete="tel">
+<label>Password</label>
+<input id="regPassword" type="password" placeholder="Password (nibura inyuguti 6)" autocomplete="new-password">
+<label>Subiramo Password</label>
+<input id="regPassword2" type="password" placeholder="Subiramo Password" autocomplete="new-password">
+<button class="btn" onclick="register()">Iyandikishe (Register)</button>
+<p class="msg" id="regMsg"></p>
+<button class="link" onclick="showLogin()">Usanzwe ufite konti? Injira (Login)</button>
+<button class="back" onclick="history.back()">Go back</button>
+</div>
+</section>
+
+<section id="profilePage" class="hidden">
+<div class="card">
+<h3 id="profileName">-</h3>
+<p><b>Phone:</b> <span id="profilePhone">-</span></p>
+<button class="back" onclick="logout()">Logout</button>
+<button class="back" onclick="history.back()">Go back</button>
+</div>
+</section>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
