@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <div id="chooseRole" class="card">
 <h3 style="text-align:center">Hitamo aho winjira</h3>
 <button class="roleBtn" onclick="choose('manager')">👑 Manager</button>
-<button class="roleBtn" onclick="choose('accountant')">🧮 Accountant</button>
+<button class="roleBtn" onclick="choose('accountant')">🔐 Accountant</button>
 <button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Go back</button>
 </div>
 <div id="loginForm" class="card hidden">
@@ -79,7 +79,7 @@ function show(id,btn){document.querySelectorAll('#app section').forEach(s=>s.cla
 function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeout(()=>e.textContent='',5000);}
 const fmt=n=>Number(n||0).toLocaleString()+' RWF';
 svMonth.value=new Date().toISOString().slice(0,7);inMonth.value=new Date().toISOString().slice(0,7);
-function choose(role){chosenRole=role;sessionStorage.setItem('ikiminaRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=role==='manager'?'👑 Manager Login':'🧮 Accountant Login';username.value=role==='manager'?'Manager':'Accountant';password.value='';password.focus();}
+function choose(role){chosenRole=role;sessionStorage.setItem('ikiminaRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=role==='manager'?'👑 Manager Login':'🔐 Accountant Login';username.value=role==='manager'?'Manager':'Accountant';password.value='';}
 function backChoose(){location.href='index.html#choose';}
 const urlRole=new URLSearchParams(location.search).get('role');
 if(urlRole==='manager'||urlRole==='accountant')choose(urlRole);
