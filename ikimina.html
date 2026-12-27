@@ -25,11 +25,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 </style>
 </head>
 <body>
-<header><h2>🧺 Ikimina Super Strong</h2><div id="who">Hitamo aho winjira</div></header>
+<header><h2>🧺 Ikimina Super Strong</h2><div id="who"></div></header>
 <div id="msg"></div>
 <section id="loginPage" class="active">
 <div id="chooseRole" class="card">
-<h3 style="text-align:center">Hitamo aho winjira</h3>
 <button class="roleBtn" onclick="choose('manager')">👑 Manager</button>
 <button class="roleBtn" onclick="choose('accountant')">🔐 Accountant</button>
 <button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Go back</button>
@@ -87,7 +86,7 @@ if(urlRole==='manager'||urlRole==='accountant')choose(urlRole);
 async function login(){const email=chosenRole==='manager'?'niyopiella75@gmail.com':'inezarose25@gmail.com';try{await auth.signInWithEmailAndPassword(email,password.value);}catch(e){alert('Password siyo / Login failed');}}
 function logout(){sessionStorage.removeItem('ikiminaRole');auth.signOut().then(()=>location.href='index.html#choose');}
 auth.onAuthStateChanged(async user=>{
-  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='Hitamo aho winjira';return;}
+  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='';return;}
   const doc=await db.collection('users').doc(user.uid).get();
   if(!doc.exists){alert('Nta profile muri users');await auth.signOut();return;}
   myData=doc.data();me=user;
