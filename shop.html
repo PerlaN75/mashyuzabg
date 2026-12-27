@@ -23,12 +23,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 </style>
 </head>
 <body>
-<header><h2>🛒 Shop - MBG</h2><div id="who">Hitamo aho winjira</div></header>
+<header><h2>🛒 Shop - MBG</h2><div id="who"></div></header>
 <div id="msg"></div>
 
 <section id="loginPage" class="active">
 <div id="chooseRole" class="card">
-<h3 style="text-align:center">Hitamo aho winjira</h3>
 <button class="roleBtn" onclick="choose('umukozi')">🛒 Umukozi</button>
 <button class="roleBtn" onclick="choose('manager')">👑 Manager</button>
 <button class="roleBtn" onclick="choose('accountant')">🔐 Accountant</button>
@@ -95,7 +94,7 @@ async function login(){try{await auth.signInWithEmailAndPassword(EMAILS[chosenRo
 function logout(){sessionStorage.removeItem('shopRole');auth.signOut().then(()=>location.href='index.html#choose');}
 const fmt=n=>Number(n||0).toLocaleString()+' RWF';
 auth.onAuthStateChanged(async user=>{
-  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='Hitamo aho winjira';return;}
+  if(!user){loginPage.classList.add('active');app.classList.add('hidden');who.textContent='';return;}
   me=user;
   const doc=await db.collection('users').doc(user.uid).get();
   if(!doc.exists){alert('Nta profile muri users');await auth.signOut();return;}
