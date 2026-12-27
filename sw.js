@@ -1,4 +1,4 @@
-const CACHE = "mbg-v35";
+const CACHE = "mbg-v36";
 const FILES = [
   "/",
   "/index.html",
