@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <h3 style="text-align:center">Hitamo aho winjira</h3>
 <button class="roleBtn" onclick="choose('umukozi')">🛒 Umukozi</button>
 <button class="roleBtn" onclick="choose('manager')">👑 Manager</button>
-<button class="roleBtn" onclick="choose('accountant')">🧮 Accountant</button>
+<button class="roleBtn" onclick="choose('accountant')">🔐 Accountant</button>
 <button class="save" style="background:#ddd;color:#222;margin-top:10px" onclick="location.href='index.html#choose'">Go back</button>
 </div>
 <div id="loginForm" class="card hidden">
@@ -86,7 +86,7 @@ let me=null,myData=null,canWrite=false,members=[],items=[],sales=[],payments=[],
 let chosenRole=sessionStorage.getItem('shopRole')||'';
 function show(id,btn){document.querySelectorAll('#app section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');}
 function msg(t){const e=document.getElementById('msg');e.textContent=t;setTimeout(()=>e.textContent='',4000);}
-function choose(role){chosenRole=role;sessionStorage.setItem('shopRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=NAMES[role]+' Login';username.value=NAMES[role];password.value='';password.focus();}
+function choose(role){chosenRole=role;sessionStorage.setItem('shopRole',role);chooseRole.classList.add('hidden');loginForm.classList.remove('hidden');loginTitle.textContent=NAMES[role]+' Login';username.value=NAMES[role];password.value='';}
 function backChoose(){location.href='index.html#choose';}
 const urlRole=new URLSearchParams(location.search).get('role');
 if(urlRole==='umukozi'||urlRole==='manager'||urlRole==='accountant')choose(urlRole);
